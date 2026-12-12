@@ -439,12 +439,15 @@ def write_csvs(xlsx_path: Path, out_dir: Path) -> None:
                   for i in range(2, ws.max_row + 1)]
     for c in RECORD_COLS:
         T[c] = T[c].astype(str).str.replace("-", "–", regex=False).replace("nan", "")
-    T["Next date"] = pd.to_datetime(T["Next date"]).dt.strftime("%Y-%m-%d")
+    # dates and times as plain text Google won't convert (it shows dates as day numbers)
+    nd = pd.to_datetime(T["Next date"])
+    T["Next date"] = nd.dt.strftime("%a \u00b7 %b %d").where(nd.notna(), "")
     for c in ["AP", "Rest days", "Rating rank"]:
         T[c] = T[c].astype("Int64")
     T.to_csv(out_dir / "teams.csv", index=False)
     U = pd.read_excel(xlsx_path, sheet_name="Next 3 days")
-    U["Date"] = pd.to_datetime(U.Date).dt.strftime("%Y-%m-%d")
+    U["Date"] = pd.to_datetime(U.Date).dt.strftime("%a \u00b7 %b %d")
+    U["Tip (ET)"] = U["Tip (ET)"].astype(str) + " ET"
     for c in ["Away AP", "Home AP"]:
         U[c] = U[c].astype("Int64")
     U.to_csv(out_dir / "next_3_days.csv", index=False)
