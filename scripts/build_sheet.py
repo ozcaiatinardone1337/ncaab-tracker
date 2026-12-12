@@ -31,7 +31,10 @@ def load_games() -> pd.DataFrame:
         "date": pd.to_datetime(d.game_date).dt.date,
         "status": d.status_type_name,
         "neutral": d.neutral_site.astype(bool),
-        "conf_game": d.conference_competition.fillna(False).astype(bool),
+        # ESPN flags any same-conference matchup, including early-season neutral-site events
+        # (e.g. Players Era). Those don't count in the standings, so drop Nov-Dec games with an event name.
+        "conf_game": (d.conference_competition.fillna(False).astype(bool)
+                      & ~(d.notes_headline.fillna("").str.strip().ne("") & pd.to_datetime(d.game_date).dt.month.isin([11, 12]))),
         "season_type": d.season_type,
         "home_id": d.home_id.astype(int), "away_id": d.away_id.astype(int),
         "home": d.home_location, "away": d.away_location,
@@ -182,6 +185,7 @@ def build(today: date):
             "Last 10": rec(wl[-10:].count("W"), wl[-10:].count("L")),
             "Avg margin": round(x.margin.mean(), 1) if len(x) else None,
             "Rating": round(rat.get(tid, np.nan), 1),
+            "_rating_raw": rat.get(tid, np.nan),
             "ATS": f"{ats_res.count('W')}-{ats_res.count('L')}" + (f"-{ats_res.count('P')}" if ats_res.count('P') else ""),
             "ATS L10": f"{ats_res[-10:].count('W')}-{ats_res[-10:].count('L')}",
             "ATS streak": streak([r for r in ats_res if r != "P"]),
@@ -218,7 +222,7 @@ def build(today: date):
         })
         out.append(row)
     T = pd.DataFrame(out)
-    T["Rating rank"] = T.Rating.rank(ascending=False, method="min").astype("Int64")
+    T["Rating rank"] = T._rating_raw.rank(ascending=False, method="min").astype("Int64")   # rank on unrounded rating
     up = upcoming_games(g, rat, hca, d1set, today, conf_names)
     return T, up, hca, fin.date.max(), len(d1)
 
