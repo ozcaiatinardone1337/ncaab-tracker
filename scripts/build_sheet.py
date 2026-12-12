@@ -421,3 +421,34 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# ---------------------------------------------------------------- CSV for Google Sheets (IMPORTDATA)
+RECORD_COLS = ["Record", "Conf", "Home", "Away", "Neutral", "Last 10", "ATS", "ATS L10", "O/U"]
+
+
+def write_csvs(xlsx_path: Path, out_dir: Path) -> None:
+    """Google Sheets turns '9-1' into a date (Sept 1), so W-L columns use an en dash (9–1)."""
+    import openpyxl
+    T = pd.read_excel(xlsx_path, sheet_name="Teams")
+    ws = openpyxl.load_workbook(xlsx_path)["Teams"]
+    hdr = [c.value for c in ws[1]]
+    for col in ["Injury report", "ESPN team page"]:
+        j = hdr.index(col) + 1
+        T[col] = [str(ws.cell(i, j).value or "").split('"')[1] if ws.cell(i, j).value else ""
+                  for i in range(2, ws.max_row + 1)]
+    for c in RECORD_COLS:
+        T[c] = T[c].astype(str).str.replace("-", "–", regex=False).replace("nan", "")
+    T["Next date"] = pd.to_datetime(T["Next date"]).dt.strftime("%Y-%m-%d")
+    for c in ["AP", "Rest days", "Rating rank"]:
+        T[c] = T[c].astype("Int64")
+    T.to_csv(out_dir / "teams.csv", index=False)
+    U = pd.read_excel(xlsx_path, sheet_name="Next 3 days")
+    U["Date"] = pd.to_datetime(U.Date).dt.strftime("%Y-%m-%d")
+    for c in ["Away AP", "Home AP"]:
+        U[c] = U[c].astype("Int64")
+    U.to_csv(out_dir / "next_3_days.csv", index=False)
+
+
+if __name__ == "__main__" and len(sys.argv) > 2 and sys.argv[2] == "--csv":
+    write_csvs(OUT / "NCAAB_2026-27_Team_Tracker.xlsx", Path(sys.argv[3]))
