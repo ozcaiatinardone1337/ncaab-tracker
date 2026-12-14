@@ -1,4 +1,4 @@
-"""Independent check of data/teams.csv and data/next_3_days.csv.
+"""Independent check of data/teams.csv.
 
 Recomputes every column from the raw schedule + DraftKings odds without importing build_sheet.py,
 then compares cell by cell. Also cross-checks against ESPN's own record splits and the text label
@@ -221,14 +221,6 @@ for _, t in T.iterrows():
             problems["AP"].append((t.Team, t.AP, exp))
 aps = sorted(int(a) for a in T.AP if a)
 print("AP ranks present:", aps, "count", len(aps))
-
-# ---- next 3 days: every scheduled game Dec 12-14 with a D-I team is listed once
-N = pd.read_csv(REPO / "next_3_days.csv", dtype=str, keep_default_na=False)
-win = sch[(sch.d >= TODAY) & (sch.d < TODAY + timedelta(days=3))]
-win = win[win.home_id.astype(int).isin(d1) | win.away_id.astype(int).isin(d1)]
-exp_pairs = sorted(zip(win.away_location, win.home_location))
-got_pairs = sorted(zip(N.Away, N.Home))
-print("next-3-days games: sheet", len(got_pairs), "expected", len(exp_pairs), "match", exp_pairs == got_pairs)
 
 print("\nCells checked per column:")
 for c, v in checked.items():

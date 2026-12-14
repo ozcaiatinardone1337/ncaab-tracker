@@ -5,7 +5,6 @@ Daily tracker for every Division I men's basketball team, 2026-27 season.
 | File | What it is |
 |---|---|
 | `data/teams.csv` | One row per D-I team (365): records, streaks, ATS and over/under, ratings, next game, spot flags |
-| `data/next_3_days.csv` | Every game involving a D-I team over the next three days, with my projected line |
 | `data/NCAAB_2026-27_Team_Tracker.xlsx` | The same data as a formatted Excel workbook, with a "Read me" tab explaining each column |
 | `scripts/build_sheet.py` | The script that builds all of the above |
 

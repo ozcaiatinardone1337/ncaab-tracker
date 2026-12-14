@@ -288,8 +288,10 @@ def changes(T: pd.DataFrame, snap_path: Path) -> pd.Series:
             out.append("")
             continue
         c = []
-        if o["AP"] != r.AP:
-            c.append(f"AP {o['AP'] or 'NR'} → {r.AP or 'NR'}")
+        ap_old = None if o["AP"] is None or pd.isna(o["AP"]) else int(o["AP"])
+        ap_new = None if r.AP is None or pd.isna(r.AP) else int(r.AP)
+        if ap_old != ap_new:
+            c.append(f"AP {ap_old or 'NR'} → {ap_new or 'NR'}")
         if o["Record"] != r.Record:
             c.append(f"{o['Record']} → {r.Record}")
         if o["Streak"][:1] != (r.Streak or "")[:1] and o["Streak"]:
@@ -370,19 +372,6 @@ def write_xlsx(T, up, path, asof, hca, n_d1):
         ws.conditional_formatting.add(f"{L}2:{L}{n}", CellIsRule(operator="greaterThan", formula=["0"], font=Font(color="1E7B34")))
         ws.conditional_formatting.add(f"{L}2:{L}{n}", CellIsRule(operator="lessThan", formula=["0"], font=Font(color="B42318")))
 
-    ws2 = wb.create_sheet("Next 3 days")
-    ws2.append(list(up.columns))
-    for c in ws2[1]:
-        c.fill, c.font = hdr_fill, hdr_font
-    for row in up.itertuples(index=False):
-        ws2.append([None if (v is pd.NA or (isinstance(v, float) and np.isnan(v))) else v for v in row])
-    for j, w in enumerate([11, 10, 24, 8, 24, 8, 9, 15, 14], 1):
-        ws2.column_dimensions[get_column_letter(j)].width = w
-    for i in range(2, ws2.max_row + 1):
-        ws2.cell(i, 1).number_format = "ddd mmm d"
-    ws2.freeze_panes = "A2"
-    ws2.auto_filter.ref = f"A1:I{ws2.max_row}"
-
     ws3 = wb.create_sheet("Read me")
     ws3.append([f"Updated {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC. Games through {asof:%b %d, %Y}. {n_d1} Division I teams. Home-court edge in my ratings: {hca:.1f} pts."])
     ws3["A1"].font = Font(bold=True)
@@ -406,9 +395,9 @@ def main():
     T["Changed since last update"] = changes(T, snap)
     path = OUT / "NCAAB_2026-27_Team_Tracker.xlsx"
     write_xlsx(T, up, path, asof, hca, n_d1)
-    snap.write_text(json.dumps({str(r.team_id): {"AP": r.AP, "Record": r.Record, "Streak": r.Streak or "",
+    snap.write_text(json.dumps({str(r.team_id): {"AP": None if pd.isna(r.AP) else int(r.AP), "Record": r.Record, "Streak": r.Streak or "",
                                                  "Rating": r.Rating} for _, r in T.iterrows()}, default=str))
-    print(path, len(T), "teams; games through", asof, "; hca", round(hca, 2), "; upcoming rows", len(up))
+    print(path, len(T), "teams; games through", asof, "; hca", round(hca, 2), )
 
 
 if __name__ == "__main__":
@@ -437,12 +426,6 @@ def write_csvs(xlsx_path: Path, out_dir: Path) -> None:
     for c in ["AP", "Rest days", "Rating rank"]:
         T[c] = T[c].astype("Int64")
     T.to_csv(out_dir / "teams.csv", index=False)
-    U = pd.read_excel(xlsx_path, sheet_name="Next 3 days")
-    U["Date"] = pd.to_datetime(U.Date).dt.strftime("%a \u00b7 %b %d")
-    U["Tip (ET)"] = U["Tip (ET)"].astype(str) + " ET"
-    for c in ["Away AP", "Home AP"]:
-        U[c] = U[c].astype("Int64")
-    U.to_csv(out_dir / "next_3_days.csv", index=False)
 
 
 if __name__ == "__main__" and len(sys.argv) > 2 and sys.argv[2] == "--csv":
