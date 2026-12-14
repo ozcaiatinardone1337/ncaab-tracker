@@ -6,7 +6,7 @@ on each line ("ILST -13.5") so a sign error in the spread would show up.
 """
 import gzip, json, re, sys
 from collections import defaultdict
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import numpy as np
@@ -17,7 +17,7 @@ from scipy.sparse.linalg import lsqr
 SCHED = "/home/user/ncaab_spots/data/raw/schedules/mbb_schedule_2027.parquet"
 ODDS = "/home/user/ncaab_spots/data/raw/espn_odds/2027.jsonl.gz"
 REPO = Path("/home/user/ncaab-tracker/data")
-TODAY = date(2026, 12, 12)
+TODAY = date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else date.today()
 D = "–"
 problems = defaultdict(list)
 
@@ -134,9 +134,6 @@ for _, t in T.iterrows():
     exp["ATS L10"] = wl(cov[-10:].count("W"), cov[-10:].count("L"))
     exp["ATS streak"] = streak(cov)
     exp["Avg vs line"] = fmt1((a.me - a.op + a.sp).mean()) if len(a) else ""
-    tt = x[x.tot.notna()]
-    ou = ["O" if m + o > tl else ("U" if m + o < tl else "P") for m, o, tl in zip(tt.me, tt.op, tt.tot)]
-    exp["O/U"] = wl(ou.count("O"), ou.count("U")) + (f"{D}{ou.count('P')}" if ou.count("P") else "")
     last = x.iloc[-1]
     exp["Last game"] = (f"{'W' if last.me > last.op else 'L'} {last.me}-{last.op} "
                         f"{'@' if last.site == 'A' else 'vs'} {last.opp} ({last.d:%b %d})")
@@ -227,7 +224,7 @@ print("AP ranks present:", aps, "count", len(aps))
 
 # ---- next 3 days: every scheduled game Dec 12-14 with a D-I team is listed once
 N = pd.read_csv(REPO / "next_3_days.csv", dtype=str, keep_default_na=False)
-win = sch[(sch.d >= TODAY) & (sch.d < date(2026, 12, 15))]
+win = sch[(sch.d >= TODAY) & (sch.d < TODAY + timedelta(days=3))]
 win = win[win.home_id.astype(int).isin(d1) | win.away_id.astype(int).isin(d1)]
 exp_pairs = sorted(zip(win.away_location, win.home_location))
 got_pairs = sorted(zip(N.Away, N.Home))

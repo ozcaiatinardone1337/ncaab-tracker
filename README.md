@@ -16,11 +16,8 @@ The Google Sheets in the owner's Drive read the CSV files with `IMPORTDATA`, so 
 - **Record / Conf / Home / Away / Neutral**: straight-up wins and losses, including games against non-D-I opponents.
 - **Rating**: my strength rating, in points better than an average D-I team on a neutral floor, adjusted for opponents. Early-season ratings move a lot.
 - **ATS / ATS L10 / ATS streak / Avg vs line**: against the DraftKings closing spread.
-- **O/U**: overs-unders-pushes against the DraftKings closing total.
 - **Last line (open → close)**: last game's spread from this team's view. Negative = favored.
 - **My line**: my projected spread for the next game. Not a sportsbook line.
-- **Spot flags**: situations from the spots study that apply to the next game. None of them beat the closing line by enough to bet at -110 on its own. "(est.)" flags use my line because the real line isn't posted yet.
-- **Coach columns**: not filled yet.
 - **Injury report**: a league-wide link. College teams aren't required to publish injury reports.
 
 ## Sources

@@ -157,7 +157,6 @@ def build(today: date):
     tf = t[t.status == "STATUS_FINAL"]
     upcoming = t[(t.status == "STATUS_SCHEDULED") & (t.date >= today)]
 
-    coaches = pd.read_csv(COACHES).set_index("team_id") if COACHES.exists() else pd.DataFrame()
     out = []
     for _, tm in d1.iterrows():
         tid = tm.team_id
@@ -166,8 +165,6 @@ def build(today: date):
         conf = x[x.conf_game]
         ats = x[x.spread.notna()]
         ats_res = np.where(ats.vs_line > 0, "W", np.where(ats.vs_line < 0, "L", "P")).tolist()
-        tot = x[x.total_close.notna()]
-        ou = np.where(tot.total_pts > tot.total_close, "O", np.where(tot.total_pts < tot.total_close, "U", "P"))
         nx = upcoming[upcoming.team_id == tid].head(1)
         # current AP rank: next game's listing if any, else last game
         rk_src = nx if len(nx) else x.tail(1)
@@ -190,7 +187,6 @@ def build(today: date):
             "ATS L10": f"{ats_res[-10:].count('W')}-{ats_res[-10:].count('L')}",
             "ATS streak": streak([r for r in ats_res if r != "P"]),
             "Avg vs line": round(ats.vs_line.mean(), 1) if len(ats) else None,
-            "O/U": f"{(ou == 'O').sum()}-{(ou == 'U').sum()}" + (f"-{(ou == 'P').sum()}" if (ou == 'P').any() else ""),
         }
         if len(last):
             lr = last.iloc[0]
@@ -211,13 +207,8 @@ def build(today: date):
                 "Next game": f"{'vs' if n0.site == 'H' else ('@' if n0.site == 'A' else 'vs (N)')} {n0.opp}",
                 "Next date": n0.date, "Rest days": rest,
                 "My line": round(proj * 2) / 2 if proj is not None else None,
-                "Spot flags": ", ".join(spot_flags(tid, n0, x, t, rat, proj)),
             })
-        c = coaches.loc[tid] if tid in coaches.index else None
         row.update({
-            "Coach": c["coach"] if c is not None else "",
-            "Coach at school": rec(c.school_w, c.school_l) if c is not None and pd.notna(c.school_w) else "",
-            "Coach career": rec(c.career_w, c.career_l) if c is not None and pd.notna(c.career_w) else "",
             "Injury report": INJURY_URL, "ESPN team page": ESPN_TEAM.format(tid),
         })
         out.append(row)
@@ -311,9 +302,9 @@ def changes(T: pd.DataFrame, snap_path: Path) -> pd.Series:
 
 # ---------------------------------------------------------------- workbook
 COLS = ["Team", "Conference", "AP", "Record", "Conf", "Home", "Away", "Neutral", "Streak", "Last 10",
-        "Avg margin", "Rating", "Rating rank", "ATS", "ATS L10", "ATS streak", "Avg vs line", "O/U",
-        "Last game", "Last line (open → close)", "Next game", "Next date", "Rest days", "My line", "Spot flags",
-        "Coach", "Coach at school", "Coach career", "Injury report", "ESPN team page", "Changed since last update"]
+        "Avg margin", "Rating", "Rating rank", "ATS", "ATS L10", "ATS streak", "Avg vs line",
+        "Last game", "Last line (open → close)", "Next game", "Next date", "Rest days", "My line",
+        "Injury report", "ESPN team page", "Changed since last update"]
 
 NOTES = [
     ("Column", "What it means"),
@@ -324,12 +315,9 @@ NOTES = [
     ("Rating", "My strength rating: points better than an average D-I team on a neutral floor, adjusted for opponents. Built from D-I vs D-I scores only, blowouts capped at 30. Early in the season it moves a lot."),
     ("ATS / ATS L10 / ATS streak", "Against-the-spread record using DraftKings closing lines (W-L-push). Games without a posted line are skipped."),
     ("Avg vs line", "Average points the team beat (+) or missed (-) the closing spread by. Same measure as the spots study."),
-    ("O/U", "Overs-unders-pushes against the DraftKings closing total."),
     ("Last line (open → close)", "Last game's spread from this team's view, DraftKings open and close. Negative = favored."),
     ("My line", "My projected spread for the next game from the ratings (team's view, negative = favored). NOT a sportsbook line. Use it to spot where the market disagrees."),
     ("Rest days", "Full days off before the next game (1 = e.g. Thursday then Saturday)."),
-    ("Spot flags", "Situations from the spots study that apply to the next game. Reminder: none of these beat the closing line by enough to bet at -110 on its own. '(est.)' flags use my line because the real line isn't posted yet."),
-    ("Coach columns", "Not filled yet: the free data has no coaching records. See the chat for how to fill them."),
     ("Injury report", "Link to a league-wide college basketball injury page. College teams are not required to publish injury reports, so coverage is incomplete, especially outside the major conferences."),
     ("Changed since last update", "What moved since the previous build: rank, record, streak direction, rating swings of 2+ points."),
     ("", ""),
@@ -364,7 +352,7 @@ def write_xlsx(T, up, path, asof, hca, n_d1):
             if cell.value:
                 cell.value, cell.font = f'=HYPERLINK("{cell.value}","{label}")', link_font
     widths = {"Team": 22, "Conference": 24, "Last game": 34, "Last line (open → close)": 16, "Next game": 26,
-              "Spot flags": 34, "Coach": 18, "Changed since last update": 34, "Next date": 11}
+              "Changed since last update": 34, "Next date": 11}
     for j, c in enumerate(COLS, 1):
         ws.column_dimensions[get_column_letter(j)].width = widths.get(c, 10)
     for i in range(2, n + 1):
@@ -428,7 +416,7 @@ if __name__ == "__main__":
 
 
 # ---------------------------------------------------------------- CSV for Google Sheets (IMPORTDATA)
-RECORD_COLS = ["Record", "Conf", "Home", "Away", "Neutral", "Last 10", "ATS", "ATS L10", "O/U"]
+RECORD_COLS = ["Record", "Conf", "Home", "Away", "Neutral", "Last 10", "ATS", "ATS L10"]
 
 
 def write_csvs(xlsx_path: Path, out_dir: Path) -> None:
