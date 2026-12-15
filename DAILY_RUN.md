@@ -40,6 +40,9 @@ teams, players, injuries, coaches or news: it may be wrong or out of date.
 Use simple HTML: `<h2>`, `<h3>`, `<p>`, `<b>`, `<ul><li>`. No tables (they are added for you), no
 images, no CSS beyond inline `style` if needed. Write for a bettor in plain English, short sentences.
 
+The email opens with a fixed header, "Good Morning Sir", added by step 4. Do not write your own
+greeting or title; start with the top line.
+
 Sections, in this order:
 
 1. **Top line** (1 short paragraph). Date, number of games last night and tonight, and a link to the

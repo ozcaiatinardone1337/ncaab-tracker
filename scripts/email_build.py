@@ -113,6 +113,9 @@ def tables(facts):
     return "\n".join(out)
 
 
+GREETING = "Good Morning Sir"   # fixed header at the top of every email
+
+
 def main():
     facts = json.loads((PRIV / "facts.json").read_text())
     nar = (PRIV / "narrative.html").read_text()
@@ -132,6 +135,7 @@ def main():
                "table.r td{padding:3px 8px;border-bottom:1px solid #eee;font-size:13px;vertical-align:top}"
                "table.r th{padding:4px 8px;border-bottom:2px solid #333;font-size:12px;text-align:left}</style>")
         page = (css + f'<div style="max-width:760px;font-family:Arial,sans-serif;font-size:14px;line-height:1.45">'
+                f'<h1 style="font-size:24px;margin:0 0 12px">{GREETING}</h1>\n'
                 f"{nar}\n{tables(facts)}\n{foot}</div>")
         (PRIV / "email.html").write_text(page)
         print("wrote", PRIV / "email.html", len(page), "bytes")
