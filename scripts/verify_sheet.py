@@ -14,9 +14,10 @@ import pandas as pd
 from scipy.sparse import lil_matrix, vstack, identity, hstack, csr_matrix
 from scipy.sparse.linalg import lsqr
 
-SCHED = "/home/user/ncaab_spots/data/raw/schedules/mbb_schedule_2027.parquet"
-ODDS = "/home/user/ncaab_spots/data/raw/espn_odds/2027.jsonl.gz"
-REPO = Path("/home/user/ncaab-tracker/data")
+ROOT = Path(__file__).resolve().parents[1]
+SCHED = ROOT / "cache/mbb_schedule_2027.parquet"
+ODDS = ROOT / "data/lines/espn_odds_2027.jsonl.gz"
+REPO = ROOT / "data"
 TODAY = date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else date.today()
 D = "–"
 problems = defaultdict(list)
@@ -227,3 +228,7 @@ for c, v in checked.items():
     print(f"  {c:14s} {v:4d}   problems: {len(problems.get(c, []))}")
 for c, v in problems.items():
     print(f"\n{c}: {len(v)} mismatches, e.g. {v[:5]}")
+
+n_bad = sum(len(v) for v in problems.values()) + label_bad
+print("\nRESULT:", "PASS" if n_bad == 0 else f"FAIL ({n_bad} problems)")
+sys.exit(0 if n_bad == 0 else 1)

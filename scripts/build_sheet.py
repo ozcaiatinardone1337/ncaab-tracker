@@ -1,10 +1,12 @@
 """Build the 2026-27 D-I men's basketball tracking workbook.
 
 Data: sportsdataverse ESPN schedule (mbb_schedule_2027.parquet, CC BY 4.0) and the DraftKings
-open/close lines in hoopR-mbb-raw's ESPN game summaries (fetched by ncaab_spots/src/fetch_espn_odds.py).
+open/close lines in hoopR-mbb-raw's ESPN game summaries (fetched by scripts/fetch_data.py).
 
-Usage: python build_sheet.py  ->  out/NCAAB_2026-27_Team_Tracker.xlsx and out/snapshot.json
-A previous snapshot.json, if present, drives the "Changed since last update" column.
+Usage: python scripts/build_sheet.py YYYY-MM-DD  ->  out/NCAAB_2026-27_Team_Tracker.xlsx
+       python scripts/build_sheet.py YYYY-MM-DD --csv data   (writes data/teams.csv from the workbook)
+state/snapshot.json (the previous publish) drives the "Changed since last update" column; it is
+only overwritten with --save-snapshot, after verification passes.
 """
 import gzip, json, sys
 from datetime import date, datetime, timezone
@@ -13,11 +15,11 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-HERE = Path(__file__).resolve().parent
-SCHED = Path("/home/user/ncaab_spots/data/raw/schedules/mbb_schedule_2027.parquet")
-ODDS = Path("/home/user/ncaab_spots/data/raw/espn_odds/2027.jsonl.gz")
-OUT = HERE / "out"
-COACHES = HERE / "coaches.csv"   # optional: team_id, coach, school_w, school_l, career_w, career_l
+REPO = Path(__file__).resolve().parents[1]
+SCHED = REPO / "cache/mbb_schedule_2027.parquet"          # downloaded fresh each run (scripts/fetch_data.py)
+ODDS = REPO / "data/lines/espn_odds_2027.jsonl.gz"        # DraftKings lines archived by hoopR-mbb-raw (CC BY 4.0)
+OUT = REPO / "out"                                         # scratch build output (not committed)
+SNAPSHOT = REPO / "state/snapshot.json"                   # last published numbers, drives "Changed since last update"
 INJURY_URL = "https://www.rotowire.com/cbasketball/injury-report.php"
 ESPN_TEAM = "https://www.espn.com/mens-college-basketball/team/_/id/{}"
 HCA = None  # estimated from data
@@ -387,23 +389,6 @@ def write_xlsx(T, up, path, asof, hca, n_d1):
     wb.save(path)
 
 
-def main():
-    today = date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else date.today()
-    OUT.mkdir(exist_ok=True)
-    T, up, hca, asof, n_d1 = build(today)
-    snap = OUT / "snapshot.json"
-    T["Changed since last update"] = changes(T, snap)
-    path = OUT / "NCAAB_2026-27_Team_Tracker.xlsx"
-    write_xlsx(T, up, path, asof, hca, n_d1)
-    snap.write_text(json.dumps({str(r.team_id): {"AP": None if pd.isna(r.AP) else int(r.AP), "Record": r.Record, "Streak": r.Streak or "",
-                                                 "Rating": r.Rating} for _, r in T.iterrows()}, default=str))
-    print(path, len(T), "teams; games through", asof, "; hca", round(hca, 2), )
-
-
-if __name__ == "__main__":
-    main()
-
-
 # ---------------------------------------------------------------- CSV for Google Sheets (IMPORTDATA)
 RECORD_COLS = ["Record", "Conf", "Home", "Away", "Neutral", "Last 10", "ATS", "ATS L10"]
 
@@ -428,5 +413,33 @@ def write_csvs(xlsx_path: Path, out_dir: Path) -> None:
     T.to_csv(out_dir / "teams.csv", index=False)
 
 
-if __name__ == "__main__" and len(sys.argv) > 2 and sys.argv[2] == "--csv":
-    write_csvs(OUT / "NCAAB_2026-27_Team_Tracker.xlsx", Path(sys.argv[3]))
+def save_snapshot(csv_path: Path) -> None:
+    """Record what was just published (data/teams.csv) so the next run can say what changed."""
+    T = pd.read_csv(csv_path, dtype=str, keep_default_na=False)
+    snap = {}
+    for _, r in T.iterrows():
+        tid = r["ESPN team page"].rstrip("/").split("/")[-1]
+        snap[tid] = {"AP": int(r.AP) if r.AP else None, "Record": r.Record.replace("\u2013", "-"),
+                     "Streak": r.Streak, "Rating": float(r.Rating)}
+    SNAPSHOT.parent.mkdir(exist_ok=True)
+    SNAPSHOT.write_text(json.dumps(snap, indent=0))
+
+
+def main():
+    today = date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else date.today()
+    OUT.mkdir(exist_ok=True)
+    path = OUT / "NCAAB_2026-27_Team_Tracker.xlsx"
+    if "--csv" in sys.argv:
+        write_csvs(path, Path(sys.argv[sys.argv.index("--csv") + 1]))
+        return
+    if "--save-snapshot" in sys.argv:
+        save_snapshot(REPO / "data/teams.csv")
+        return
+    T, up, hca, asof, n_d1 = build(today)
+    T["Changed since last update"] = changes(T, SNAPSHOT)
+    write_xlsx(T, up, path, asof, hca, n_d1)
+    print(path, len(T), "teams; games through", asof, "; hca", round(hca, 2))
+
+
+if __name__ == "__main__":
+    main()

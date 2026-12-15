@@ -1,0 +1,139 @@
+"""Assemble and check the morning email.
+
+    python scripts/email_build.py check     # check private/narrative.html against private/facts.json
+    python scripts/email_build.py build     # check, then write private/email.html (narrative + tables)
+
+The narrative (written by Claude) must only use numbers that appear in private/facts.json.
+The check pulls every number out of the narrative's text and fails, listing the offenders, if any
+is not found among the facts. Scores ("76-73") must match a real final; records ("10-1") must
+match a record in the facts. The results and slate tables are generated here from the facts,
+not written by hand.
+"""
+import html, json, re, sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+PRIV = REPO / "private"
+D = "–"
+ALLOW = {"25"}          # "Top 25"
+
+
+def facts_tokens(facts):
+    text = json.dumps(facts, ensure_ascii=False)
+    games = facts.get("games", facts.get("recap", []) + facts.get("tonight", []))
+    nums = set()
+    for m in re.finditer(r"\d+(?:\.\d+)?", text):
+        v = m.group(0)
+        nums.add(v)
+        if "." in v and v.endswith(".0"):
+            nums.add(v[:-2])
+    pairs = set(m.group(0).replace("-", D) for m in re.finditer(r"\d+[-–]\d+", text))
+    for G in games:
+        if "home_score" in G:
+            a, b = G["home_score"], G["away_score"]
+            pairs.update({f"{a}{D}{b}", f"{b}{D}{a}"})
+    times = {G["tip_et"] for G in games if "tip_et" in G}
+    return nums, pairs, times
+
+
+def check_tokens(text, nums, pairs, times):
+    bad = []
+    for m in re.finditer(r"\d{1,2}:\d{2}\s*[AP]M", text):
+        if re.sub(r"\s+", " ", m.group(0)) not in times:
+            bad.append(m.group(0))
+    text = re.sub(r"\d{1,2}:\d{2}\s*[AP]M", " ", text)
+    for m in re.finditer(r"\d+\s*[-\u2013]\s*\d+", text):
+        tok = re.sub(r"\s", "", m.group(0)).replace("-", D)
+        if tok not in pairs:
+            bad.append(m.group(0))
+    text = re.sub(r"\d+\s*[-\u2013]\s*\d+", " ", text)
+    for m in re.finditer(r"\d+(?:\.\d+)?", text):
+        if m.group(0) not in nums and m.group(0) not in ALLOW:
+            bad.append(m.group(0))
+    return bad
+
+
+def check(narrative_html, facts):
+    """Sentence by sentence: every number must come from a game whose team is named in that
+    sentence (or from the day's summary counts when no team is named)."""
+    games = facts["recap"] + facts["tonight"]
+    text = html.unescape(re.sub(r"<[^>]+>", " . ", narrative_html))
+    text = re.sub(r"\bNo\.\s", "No ", text)
+    bad = []
+    for sent in re.split(r"(?<=[.!?;])\s+", text):
+        if not re.search(r"\d", sent):
+            continue
+        hit = [G for G in games if any(re.search(r"\b" + re.escape(G[k]) + r"\b", sent) for k in ("home", "away"))]
+        scope = {"meta": facts["meta"], "games": hit}
+        if hit:   # a sentence may also cite the day's totals
+            scope["summary"] = {k: v for k, v in facts["meta"].items() if isinstance(v, (int, float))}
+        tok = facts_tokens(scope)
+        for b in check_tokens(sent, *tok):
+            bad.append(f"{b}  <- in: {sent.strip()[:110]}")
+    return bad
+
+
+def esc(x):
+    return html.escape("" if x is None else str(x))
+
+
+def tables(facts):
+    td = 'style="padding:3px 8px;border-bottom:1px solid #eee;font-size:13px;vertical-align:top"'
+    th = 'style="padding:4px 8px;border-bottom:2px solid #333;font-size:12px;text-align:left"'
+    out = []
+    R = facts["recap"]
+    if R:
+        out.append(f'<h3 style="font-family:Arial,sans-serif">All results, {esc(facts["meta"]["recap_date_text"])}</h3>')
+        out.append('<table style="border-collapse:collapse;font-family:Arial,sans-serif">')
+        out.append(f"<tr><th {th}>Final</th><th {th}>Line (home)</th><th {th}>ATS</th><th {th}>Total</th></tr>")
+        for G in R:
+            line = f'{esc(G["home"])} {esc(G["line_home"])}' if G.get("line_home") else "no line"
+            tot = f'{esc(G.get("over_under", "")).capitalize()} {esc(G["total_line"])} ({G["total_points"]})' if G.get("total_line") else ""
+            ats = esc(G.get("ats_result", "")) if G.get("line_home") else ""
+            fin = esc(G["final"]) + (" *" if G["score_source"] != "ESPN" else "")
+            out.append(f"<tr><td {td}>{fin}</td><td {td}>{line}</td><td {td}>{ats}</td><td {td}>{tot}</td></tr>")
+        out.append("</table>")
+        if any(G["score_source"] != "ESPN" for G in R):
+            out.append('<p style="font-size:12px;color:#666">* Score from The Odds API; ESPN data not updated yet, so the sheet does not include this game.</p>')
+    if facts["meta"]["recap_results_not_available"]:
+        out.append('<p style="font-size:12px;color:#666">No result available yet for: '
+                   + esc(", ".join(facts["meta"]["recap_results_not_available"])) + ".</p>")
+    S = facts["tonight"]
+    if S:
+        out.append(f'<h3 style="font-family:Arial,sans-serif">Full slate, {esc(facts["meta"]["today_text"])}</h3>')
+        out.append('<table style="border-collapse:collapse;font-family:Arial,sans-serif">')
+        out.append(f"<tr><th {th}>Tip (ET)</th><th {th}>Game</th><th {th}>DraftKings (home)</th>"
+                   f"<th {th}>Total</th><th {th}>My line (home)</th></tr>")
+        for G in S:
+            a = f'No. {G["away_ap"]} ' if G["away_ap"] else ""
+            h = f'No. {G["home_ap"]} ' if G["home_ap"] else ""
+            game = f'{a}{esc(G["away"])} {"vs" if G["neutral"] else "at"} {h}{esc(G["home"])}'
+            out.append(f'<tr><td {td}>{esc(G["tip_et"])}</td><td {td}>{game}</td><td {td}>{esc(G["dk_line_home"] or "")}</td>'
+                       f'<td {td}>{esc(G["dk_total"] or "")}</td><td {td}>{esc(G["my_line_home"] or "")}</td></tr>')
+        out.append("</table>")
+    return "\n".join(out)
+
+
+def main():
+    facts = json.loads((PRIV / "facts.json").read_text())
+    nar = (PRIV / "narrative.html").read_text()
+    bad = check(nar, facts)
+    if bad:
+        print("CHECK FAILED - these numbers are not in the facts for the teams named in their sentence:")
+        for b in bad:
+            print("  ", b)
+        sys.exit(1)
+    print("CHECK PASSED")
+    if sys.argv[1:] == ["build"]:
+        foot = ('<p style="font-size:11px;color:#888;font-family:Arial,sans-serif">Lines: DraftKings. Closing lines from '
+                'hoopR-mbb-raw (CC BY 4.0); this morning\'s lines and some scores from The Odds API. Schedules and scores: '
+                'sportsdataverse ESPN data (CC BY 4.0). "My line" is a ratings projection, not a sportsbook line. '
+                'Information only, not betting advice.</p>')
+        page = (f'<div style="max-width:760px;font-family:Arial,sans-serif;font-size:14px;line-height:1.45">'
+                f"{nar}\n{tables(facts)}\n{foot}</div>")
+        (PRIV / "email.html").write_text(page)
+        print("wrote", PRIV / "email.html", len(page), "bytes")
+
+
+if __name__ == "__main__":
+    main()

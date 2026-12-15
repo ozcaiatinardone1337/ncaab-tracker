@@ -1,0 +1,6 @@
+pandas>=2.2
+numpy
+pyarrow
+openpyxl
+scipy
+requests
