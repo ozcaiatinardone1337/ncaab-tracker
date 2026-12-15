@@ -78,20 +78,19 @@ def esc(x):
 
 
 def tables(facts):
-    td = 'style="padding:3px 8px;border-bottom:1px solid #eee;font-size:13px;vertical-align:top"'
-    th = 'style="padding:4px 8px;border-bottom:2px solid #333;font-size:12px;text-align:left"'
+    td, th = "", ""     # styled by the <style> block in main()
     out = []
     R = facts["recap"]
     if R:
         out.append(f'<h3 style="font-family:Arial,sans-serif">All results, {esc(facts["meta"]["recap_date_text"])}</h3>')
-        out.append('<table style="border-collapse:collapse;font-family:Arial,sans-serif">')
-        out.append(f"<tr><th {th}>Final</th><th {th}>Line (home)</th><th {th}>ATS</th><th {th}>Total</th></tr>")
+        out.append('<table class="r">')
+        out.append(f"<tr><th>Final</th><th>Line (home)</th><th>ATS</th><th>Total</th></tr>")
         for G in R:
             line = f'{esc(G["home"])} {esc(G["line_home"])}' if G.get("line_home") else "no line"
             tot = f'{esc(G.get("over_under", "")).capitalize()} {esc(G["total_line"])} ({G["total_points"]})' if G.get("total_line") else ""
             ats = esc(G.get("ats_result", "")) if G.get("line_home") else ""
             fin = esc(G["final"]) + (" *" if G["score_source"] != "ESPN" else "")
-            out.append(f"<tr><td {td}>{fin}</td><td {td}>{line}</td><td {td}>{ats}</td><td {td}>{tot}</td></tr>")
+            out.append(f"<tr><td>{fin}</td><td>{line}</td><td>{ats}</td><td>{tot}</td></tr>")
         out.append("</table>")
         if any(G["score_source"] != "ESPN" for G in R):
             out.append('<p style="font-size:12px;color:#666">* Score from The Odds API; ESPN data not updated yet, so the sheet does not include this game.</p>')
@@ -101,15 +100,15 @@ def tables(facts):
     S = facts["tonight"]
     if S:
         out.append(f'<h3 style="font-family:Arial,sans-serif">Full slate, {esc(facts["meta"]["today_text"])}</h3>')
-        out.append('<table style="border-collapse:collapse;font-family:Arial,sans-serif">')
-        out.append(f"<tr><th {th}>Tip (ET)</th><th {th}>Game</th><th {th}>DraftKings (home)</th>"
-                   f"<th {th}>Total</th><th {th}>My line (home)</th></tr>")
+        out.append('<table class="r">')
+        out.append(f"<tr><th>Tip (ET)</th><th>Game</th><th>DraftKings (home)</th>"
+                   f"<th>Total</th><th>My line (home)</th></tr>")
         for G in S:
             a = f'No. {G["away_ap"]} ' if G["away_ap"] else ""
             h = f'No. {G["home_ap"]} ' if G["home_ap"] else ""
             game = f'{a}{esc(G["away"])} {"vs" if G["neutral"] else "at"} {h}{esc(G["home"])}'
-            out.append(f'<tr><td {td}>{esc(G["tip_et"])}</td><td {td}>{game}</td><td {td}>{esc(G["dk_line_home"] or "")}</td>'
-                       f'<td {td}>{esc(G["dk_total"] or "")}</td><td {td}>{esc(G["my_line_home"] or "")}</td></tr>')
+            out.append(f'<tr><td>{esc(G["tip_et"])}</td><td>{game}</td><td>{esc(G["dk_line_home"] or "")}</td>'
+                       f'<td>{esc(G["dk_total"] or "")}</td><td>{esc(G["my_line_home"] or "")}</td></tr>')
         out.append("</table>")
     return "\n".join(out)
 
@@ -129,7 +128,10 @@ def main():
                 'hoopR-mbb-raw (CC BY 4.0); this morning\'s lines and some scores from The Odds API. Schedules and scores: '
                 'sportsdataverse ESPN data (CC BY 4.0). "My line" is a ratings projection, not a sportsbook line. '
                 'Information only, not betting advice.</p>')
-        page = (f'<div style="max-width:760px;font-family:Arial,sans-serif;font-size:14px;line-height:1.45">'
+        css = ("<style>table.r{border-collapse:collapse;font-family:Arial,sans-serif}"
+               "table.r td{padding:3px 8px;border-bottom:1px solid #eee;font-size:13px;vertical-align:top}"
+               "table.r th{padding:4px 8px;border-bottom:2px solid #333;font-size:12px;text-align:left}</style>")
+        page = (css + f'<div style="max-width:760px;font-family:Arial,sans-serif;font-size:14px;line-height:1.45">'
                 f"{nar}\n{tables(facts)}\n{foot}</div>")
         (PRIV / "email.html").write_text(page)
         print("wrote", PRIV / "email.html", len(page), "bytes")
