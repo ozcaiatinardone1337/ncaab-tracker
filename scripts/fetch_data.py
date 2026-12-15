@@ -2,6 +2,10 @@
 
 1. Schedule + scores: sportsdataverse ESPN schedule, mbb_schedule_2027.parquet (CC BY 4.0)
    -> cache/mbb_schedule_2027.parquet (re-downloaded every run, not committed).
+   Backup: the same schedule as archived in sportsdataverse/hoopR-mbb-raw (CC BY 4.0), which is
+   updated about 6:05am ET. Whichever copy has more finished games is used (the main one on a tie);
+   for finished games the two have been identical. The backup lacks the game_date columns, which
+   are derived from its UTC start time in Eastern time, as the main file does.
 2. DraftKings open/close lines: the ESPN game summaries archived by sportsdataverse/hoopR-mbb-raw
    (CC BY 4.0). For every finished game not yet in data/lines/espn_odds_2027.jsonl.gz we download
    mbb/json/raw/<game_id>.json at the archive's latest commit and keep only the odds-related parts,
@@ -23,6 +27,7 @@ SCHED_URL = ("https://github.com/sportsdataverse/sportsdataverse-data/releases/d
              "espn_mens_college_basketball_schedules/mbb_schedule_2027.parquet")
 SCHED = REPO / "cache/mbb_schedule_2027.parquet"
 LINES = REPO / "data/lines/espn_odds_2027.jsonl.gz"
+BACKUP_URL = "https://raw.githubusercontent.com/sportsdataverse/hoopR-mbb-raw/{sha}/mbb/schedules/parquet/mbb_schedule_2027.parquet"
 RAW = "https://raw.githubusercontent.com/sportsdataverse/hoopR-mbb-raw/{sha}/mbb/json/raw/{gid}.json"
 KEEP = ("pickcenter", "header", "gameInfo")
 
@@ -39,16 +44,56 @@ def get(url, tries=4, **kw):
     raise RuntimeError(f"download failed: {url}")
 
 
-def fetch_schedule():
+def hoopr_sha():
+    return subprocess.run(["git", "ls-remote", "https://github.com/sportsdataverse/hoopR-mbb-raw", "refs/heads/main"],
+                          capture_output=True, text=True, check=True).stdout.split()[0]
+
+
+def n_final(d):
+    return int((d.status_type_name == "STATUS_FINAL").sum())
+
+
+def fetch_schedule(sha):
+    """Download main and backup schedules; keep the one with more finished games. Returns a note."""
     SCHED.parent.mkdir(exist_ok=True)
-    r = get(SCHED_URL)
-    if r.status_code != 200:
-        raise RuntimeError("schedule download failed")
-    tmp = SCHED.with_suffix(".tmp")
-    tmp.write_bytes(r.content)
-    pd.read_parquet(tmp)          # must parse before we replace the old copy
-    tmp.replace(SCHED)
-    return r.headers.get("Last-Modified", "")
+    main = backup = None
+    lm = ""
+    try:
+        r = get(SCHED_URL)
+        if r.status_code == 200:
+            tmp = SCHED.with_suffix(".main.tmp")
+            tmp.write_bytes(r.content)
+            main = pd.read_parquet(tmp)
+            lm = r.headers.get("Last-Modified", "")
+    except Exception as e:
+        print("main schedule failed:", e, file=sys.stderr)
+    try:
+        r = get(BACKUP_URL.format(sha=sha))
+        if r.status_code == 200:
+            tmp = SCHED.with_suffix(".backup.tmp")
+            tmp.write_bytes(r.content)
+            backup = pd.read_parquet(tmp)
+            et = pd.to_datetime(backup["date"], utc=True).dt.tz_convert("America/New_York")
+            backup["game_date"] = et.dt.date
+            backup["game_date_time"] = et
+            backup["game_id"] = backup["game_id"].astype("int32")
+    except Exception as e:
+        print("backup schedule failed:", e, file=sys.stderr)
+    if main is None and backup is None:
+        raise RuntimeError("schedule download failed (main and backup)")
+    if backup is not None and (main is None or n_final(backup) > n_final(main)):
+        backup.to_parquet(SCHED.with_suffix(".tmp"))
+        used = "backup (hoopR-mbb-raw)"
+    else:
+        SCHED.with_suffix(".main.tmp").replace(SCHED.with_suffix(".tmp"))
+        used = "main"
+    pd.read_parquet(SCHED.with_suffix(".tmp"))      # must parse before we replace the old copy
+    SCHED.with_suffix(".tmp").replace(SCHED)
+    for t in (".main.tmp", ".backup.tmp"):
+        SCHED.with_suffix(t).unlink(missing_ok=True)
+    return {"schedule_source": used, "schedule_last_modified": lm,
+            "finals_main": None if main is None else n_final(main),
+            "finals_backup": None if backup is None else n_final(backup)}
 
 
 def done_ids():
@@ -58,13 +103,11 @@ def done_ids():
         return {r["game_id"] for r in map(json.loads, f) if not r.get("missing_file")}
 
 
-def fetch_lines():
+def fetch_lines(sha):
     s = pd.read_parquet(SCHED)
     final = sorted(int(g) for g in s.loc[s.status_type_name == "STATUS_FINAL", "game_id"].unique())
     have = done_ids()
     todo = [g for g in final if g not in have]
-    sha = subprocess.run(["git", "ls-remote", "https://github.com/sportsdataverse/hoopR-mbb-raw", "refs/heads/main"],
-                         capture_output=True, text=True, check=True).stdout.split()[0]
 
     def one(g):
         r = get(RAW.format(sha=sha, gid=g))
@@ -99,11 +142,12 @@ def fetch_lines():
 
 
 if __name__ == "__main__":
-    lm = fetch_schedule()
+    sha = hoopr_sha()
+    note = fetch_schedule(sha)
     s = pd.read_parquet(SCHED)
     fin = s[s.status_type_name == "STATUS_FINAL"]
-    sha, n_todo, n_new, n_missing = fetch_lines()
-    print(json.dumps({"schedule_last_modified": lm, "finals": int(len(fin)),
+    sha, n_todo, n_new, n_missing = fetch_lines(sha)
+    print(json.dumps({**note, "finals": int(len(fin)),
                       "latest_final_date": str(pd.to_datetime(fin.game_date).max().date()),
                       "lines_archive_commit": sha[:12], "line_files_tried": n_todo,
                       "line_files_added": n_new, "games_still_missing_line_file": n_missing}))
