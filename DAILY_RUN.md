@@ -40,9 +40,6 @@ teams, players, injuries, coaches or news: it may be wrong or out of date.
 Use simple HTML: `<h2>`, `<h3>`, `<p>`, `<b>`, `<ul><li>`. No tables (they are added for you), no
 images, no CSS beyond inline `style` if needed. Write for a bettor in plain English, short sentences.
 
-The email opens with a fixed header, "Good Morning Sir", added by step 4. Do not write your own
-greeting or title; start with the top line.
-
 Sections, in this order:
 
 1. **Top line** (1 short paragraph). Date, number of games last night and tonight, and a link to the
@@ -86,7 +83,7 @@ and run once more. Never send an email that has not passed this check.
 
 Use the Gmail connector's send_message tool:
 - `to`: the address in the scheduled task's message
-- `subject`: `NCAAB Morning Report: <weekday Mon D>` (from `meta.today_text`, e.g. `Tuesday, Dec 15`)
+- `subject`: `Good Morning Sir – <weekday Mon D>` (from `meta.today_text`, e.g. `Good Morning Sir – Tuesday, Dec 15`)
 - `htmlBody`: the full contents of `private/email.html`
 
 During the test week (the scheduled task's message says so), prefix the subject with `TEST: `.
