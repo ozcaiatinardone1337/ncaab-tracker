@@ -98,6 +98,20 @@ def tables(facts):
         out.append('<p style="font-size:12px;color:#666">No result available yet for: '
                    + esc(", ".join(facts["meta"]["recap_results_not_available"])) + ".</p>")
     S = facts["tonight"]
+    C = [(G, e) for G in S for e in G.get("cold_ats_lean", [])]
+    if C:
+        out.append('<h3 style="font-family:Arial,sans-serif">Weak lean: teams covering 30% or less</h3>')
+        out.append('<table class="r">')
+        out.append("<tr><th>Tip (ET)</th><th>Game</th><th>Team</th><th>ATS</th><th>ATS streak</th><th>DraftKings (team)</th></tr>")
+        for G, e in C:
+            game = f'{esc(G["away"])} {"vs" if G["neutral"] else "at"} {esc(G["home"])}'
+            both = " (both teams qualify)" if e.get("opponent_also_cold") else ""
+            out.append(f'<tr><td>{esc(G["tip_et"])}</td><td>{game}</td><td>{esc(e["team"])}{both}</td>'
+                       f'<td>{esc(e["ats"])}</td><td>{esc(e["ats_streak"] or "")}</td><td>{esc(e["dk_line_team"] or "no line")}</td></tr>')
+        out.append("</table>")
+        out.append('<p style="font-size:12px;color:#666">Teams that have covered 30% or less of 8+ games this season. '
+                   "In past seasons such teams covered about 52.7% of the time (2013-2020 and again in 2022-2023), "
+                   "barely above the 52.4% needed at -110, and not proven. A tie-breaker for your own read, not a pick.</p>")
     if S:
         out.append(f'<h3 style="font-family:Arial,sans-serif">Full slate, {esc(facts["meta"]["today_text"])}</h3>')
         out.append('<table class="r">')

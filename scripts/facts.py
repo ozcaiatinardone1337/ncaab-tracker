@@ -161,7 +161,7 @@ def main(run_date: date):
              "my_line_home": signed(mine)}
         if dk is not None and mine is not None:
             G["my_line_minus_dk"] = num(mine - dk)
-        notes = []
+        notes, cold = [], []
         if dk is not None and mine is not None and abs(mine - dk) >= 4:
             side = x.home if mine < dk else x.away
             notes.append(f"My line ({signed(mine)} {x.home}) differs from DraftKings ({signed(dk)}) by "
@@ -219,7 +219,18 @@ def main(run_date: date):
                         and (fut.date.iat[0] - run_date).days <= 4:
                     notes.append(f"{tm} faces No. {ap(fut.opp_rank.iat[0])} {fut.opp.iat[0]} next "
                                  f"({fut.date.iat[0]:%b %-d}), a possible look-ahead spot")
+                # weak lean (tested 2026-12-15): team has covered 30% or less of 8+ graded games
+                w_ = int(c["ats"].split(D)[0]) if c["ats"] else 0
+                if c["ats_games"] >= 8 and w_ / c["ats_games"] <= 0.30:
+                    team_line = None if dk is None else (dk if side == "home" else -dk)
+                    cold.append({"team": tm, "ats": c["ats"], "ats_cover_pct": c["ats_cover_pct"],
+                                 "ats_streak": c["ats_streak"], "dk_line_team": signed(team_line),
+                                 "opponent_also_cold": None})
             G[side + "_team"] = c
+        if len(cold) == 2:
+            for e in cold:
+                e["opponent_also_cold"] = True
+        G["cold_ats_lean"] = cold
         G["notes"] = notes
         tonight.append(G)
 
@@ -231,6 +242,7 @@ def main(run_date: date):
         "recap_games": len(recap), "recap_results_not_available": not_available,
         "tonight_games": len(tonight), "tonight_games_with_dk_line": sum(1 for G in tonight if G["dk_line_home"]),
         "home_court_edge_in_my_ratings": round(hca, 1),
+        "cold_ats_lean_games": sum(1 for G in tonight if G["cold_ats_lean"]),
         "odds_api": odds_summary,
         "sheet_link": "https://docs.google.com/spreadsheets/d/12TI6YpZ0QIwGPht2ZiZjvkrVfVUv1OyzHHXMWcmv9xw/edit",
     }

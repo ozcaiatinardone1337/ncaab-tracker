@@ -40,6 +40,10 @@ teams, players, injuries, coaches or news: it may be wrong or out of date.
 Use simple HTML: `<h2>`, `<h3>`, `<p>`, `<b>`, `<ul><li>`. No tables (they are added for you), no
 images, no CSS beyond inline `style` if needed. Write for a bettor in plain English, short sentences.
 
+A "Weak lean: teams covering 30% or less" table (from `tonight[].cold_ats_lean`) is added
+automatically after your narrative. You may mention it in one sentence under Tonight, but never call it
+a pick or a play.
+
 Sections, in this order:
 
 1. **Top line** (1 short paragraph). Date, number of games last night and tonight, and a link to the
