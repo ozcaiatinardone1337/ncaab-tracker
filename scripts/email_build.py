@@ -98,45 +98,56 @@ def tables(facts):
         out.append('<p style="font-size:12px;color:#666">No result available yet for: '
                    + esc(", ".join(facts["meta"]["recap_results_not_available"])) + ".</p>")
     S = facts["tonight"]
-    rows = []   # (G, team, cold entry or None, premium entry or None)
+    rows = []   # (n signals, G, team, [reasons])
+    avg = facts["meta"]
     for G in S:
-        teams = {e["team"]: [e, None] for e in G.get("cold_ats_lean", [])}
+        cold = {e["team"]: e for e in G.get("cold_ats_lean", [])}
+        hot = {h["team"]: h for h in G.get("hot_shooting", [])}
         p = G.get("premium_lean")
-        if p:
-            teams.setdefault(p["team"], [None, None])[1] = p
-        for tm, (c, pr) in teams.items():
-            rows.append((G, tm, c, pr))
+        for tm, kinds in (G.get("signals_by_team") or {}).items():
+            why = []
+            if "cold" in kinds:
+                c = cold[tm]
+                why.append(f'Covering 30% or less ({esc(c["ats"])}, streak {esc(c["ats_streak"] or "-")})')
+            if "premium" in kinds:
+                why.append(f'Market premium gap {esc(p["premium_gap"])} pts')
+            if "opponent_hot_shooting" in kinds:
+                opp = G["away"] if tm == G["home"] else G["home"]
+                h = hot[opp]
+                bits = []
+                if h["fg_hot"]:
+                    bits.append(f'FG {esc(h["fg_pct"])}%')
+                if h["three_hot"]:
+                    bits.append(f'3P {esc(h["three_pct"])}%')
+                why.append(f'Opponent {esc(opp)} shooting hot ({", ".join(bits)}; regression, untested)')
+            line = G["dk_line_home"]
+            team_line = "no line"
+            if line:
+                v = float(line)
+                v = v if tm == G["home"] else -v
+                team_line = f"{v:+g}"
+            rows.append((len(kinds), G, tm, why, team_line))
     if rows:
-        rank = lambda r: 0 if (r[2] and r[3]) else 1
-        rows.sort(key=rank)
+        rows.sort(key=lambda r: -r[0])
         out.append('<h3 style="font-family:Arial,sans-serif">Weak leans tonight</h3>')
-        if any(r[2] and r[3] for r in rows):
-            out.append('<p style="font-size:13px"><b>&#9733; Both signals:</b> the starred team has covered 30% or less '
-                       "AND the market rates it 6+ points further above its results than its opponent.</p>")
+        if any(r[0] >= 2 for r in rows):
+            out.append('<p style="font-size:13px"><b>&#9733; = 2 or more signals point to the same team.</b> '
+                       "Starred rows come first.</p>")
         out.append('<table class="r">')
-        out.append("<tr><th></th><th>Tip (ET)</th><th>Game</th><th>Team</th><th>Signal</th><th>DraftKings (team)</th></tr>")
-        for G, tm, c, pr in rows:
+        out.append("<tr><th></th><th>Signals</th><th>Tip (ET)</th><th>Game</th><th>Team the signals favor</th>"
+                   "<th>Why</th><th>DraftKings (team)</th></tr>")
+        for n_sig, G, tm, why, team_line in rows:
             game = f'{esc(G["away"])} {"vs" if G["neutral"] else "at"} {esc(G["home"])}'
-            sig = []
-            if c:
-                sig.append(f'Covering 30% or less ({esc(c["ats"])}, streak {esc(c["ats_streak"] or "-")})')
-            if pr:
-                sig.append(f'Market premium gap {esc(pr["premium_gap"])} pts')
-            conflict = ""
-            other = G.get("premium_lean")
-            if c and not pr and other and other["team"] != tm:
-                conflict = " <i>(premium gap favors the opponent: signals conflict)</i>"
-            if c and len(G.get("cold_ats_lean", [])) == 2:
-                conflict += " <i>(both teams covering 30% or less)</i>"
-            line = (c or {}).get("dk_line_team") or (pr or {}).get("dk_line_team") or "no line"
-            star = "&#9733;" if (c and pr) else ""
-            out.append(f'<tr><td>{star}</td><td>{esc(G["tip_et"])}</td><td>{game}</td><td><b>{esc(tm)}</b></td>'
-                       f'<td>{"<br>".join(sig)}{conflict}</td><td>{esc(line)}</td></tr>')
+            star = "&#9733;" if n_sig >= 2 else ""
+            out.append(f'<tr><td>{star}</td><td>{n_sig}</td><td>{esc(G["tip_et"])}</td><td>{game}</td><td><b>{esc(tm)}</b></td>'
+                       f'<td>{"<br>".join(why)}</td><td>{esc(team_line)}</td></tr>')
         out.append("</table>")
         out.append('<p style="font-size:12px;color:#666">Covering 30% or less (8+ games): covered 52.7% in 2013-2020 and 52.7% in '
                    "held-out 2022-2023. Market premium gap 6+ (how much further the betting lines have rated this team above its "
                    "results than its opponent; both teams 8+ lined games): 57.6% in 2013-2020, 54.8% in held-out 2022-2023. "
-                   "Break-even at -110 is 52.4%. Neither is proven on its own: tie-breakers for your own read, not picks.</p>")
+                   f'Opponent shooting hot: season FG% or 3P% 7+ points above the D-I average (now {esc(avg.get("di_fg_pct"))}% / '
+                   f'{esc(avg.get("di_three_pct"))}%), D-I games only; NOT tested. '
+                   "Break-even at -110 is 52.4%. None is proven on its own: tie-breakers for your own read, not picks.</p>")
     if S:
         out.append(f'<h3 style="font-family:Arial,sans-serif">Full slate, {esc(facts["meta"]["today_text"])}</h3>')
         out.append('<table class="r">')

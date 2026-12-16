@@ -9,7 +9,8 @@
 2. DraftKings open/close lines: the ESPN game summaries archived by sportsdataverse/hoopR-mbb-raw
    (CC BY 4.0). For every finished game not yet in data/lines/espn_odds_2027.jsonl.gz we download
    mbb/json/raw/<game_id>.json at the archive's latest commit and keep only the odds-related parts,
-   verbatim: pickcenter, header, gameInfo. A game whose file is not there yet is recorded with
+   verbatim: pickcenter, header, gameInfo, plus each team's shooting totals from the box score ("box":
+   FG, 3P and FT made/attempted). A game whose file is not there yet is recorded with
    "missing_file": true and retried on the next run.
 
 Usage: python scripts/fetch_data.py
@@ -97,10 +98,26 @@ def fetch_schedule(sha):
 
 
 def done_ids():
+    """Games already fetched with lines AND team box-score shooting (older records lack 'box': refetch once)."""
     if not LINES.exists():
         return set()
     with gzip.open(LINES, "rt") as f:
-        return {r["game_id"] for r in map(json.loads, f) if not r.get("missing_file")}
+        return {r["game_id"] for r in map(json.loads, f) if not r.get("missing_file") and "box" in r}
+
+
+def team_box(j):
+    """Shooting totals per team from the game's box score (empty list if the box score is missing)."""
+    out = []
+    for t in (j.get("boxscore") or {}).get("teams", []):
+        s = {x.get("name"): x.get("displayValue") for x in t.get("statistics", [])}
+        try:
+            fgm, fga = map(int, s["fieldGoalsMade-fieldGoalsAttempted"].split("-"))
+            tpm, tpa = map(int, s["threePointFieldGoalsMade-threePointFieldGoalsAttempted"].split("-"))
+            ftm, fta = map(int, s["freeThrowsMade-freeThrowsAttempted"].split("-"))
+        except (KeyError, ValueError, AttributeError):
+            return []
+        out.append({"team_id": int(t["team"]["id"]), "fgm": fgm, "fga": fga, "tpm": tpm, "tpa": tpa, "ftm": ftm, "fta": fta})
+    return out
 
 
 def fetch_lines(sha):
@@ -115,6 +132,7 @@ def fetch_lines(sha):
         if r.status_code == 200:
             j = r.json()
             rec.update({k: j.get(k) for k in KEEP})
+            rec["box"] = team_box(j)
         else:
             rec["missing_file"] = True
         return rec
