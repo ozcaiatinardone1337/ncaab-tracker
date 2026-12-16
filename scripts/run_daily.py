@@ -5,7 +5,7 @@ Steps, stopping at the first failure:
                      yesterday's games yet, wait and retry (up to WAIT_MIN minutes in total).
   2. odds_api.py     this morning's DraftKings lines + recent scores (The Odds API, 4 credits).
                      A failure here is not fatal: the email goes out without them and says so.
-  3. build_sheet.py  build the workbook and data/teams.csv
+  3. build_sheet.py  build the workbook and data/teams.csv (then underperformers.py: data/underperformers.csv)
   4. verify_sheet.py independent recomputation of every column; must PASS or nothing is published
   5. save the snapshot, write data/status.json, commit and push to GitHub (the sheet pulls from there)
   6. facts.py        everything the email may say, into private/facts.json
@@ -65,6 +65,7 @@ def main():
     run("build", ["scripts/build_sheet.py", str(run_date)])
     run("csv", ["scripts/build_sheet.py", str(run_date), "--csv", "data"])
     run("verify", ["scripts/verify_sheet.py", str(run_date)])
+    run("underperformers", ["scripts/underperformers.py"], fatal=False)   # extra tab; never blocks the email
     run("snapshot", ["scripts/build_sheet.py", str(run_date), "--save-snapshot"])
     (REPO / "data/status.json").write_text(json.dumps({
         "built_at_et": datetime.now(ZoneInfo("America/New_York")).strftime("%Y-%m-%d %H:%M"),
