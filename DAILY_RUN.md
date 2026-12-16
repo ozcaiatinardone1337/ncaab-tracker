@@ -40,9 +40,10 @@ teams, players, injuries, coaches or news: it may be wrong or out of date.
 Use simple HTML: `<h2>`, `<h3>`, `<p>`, `<b>`, `<ul><li>`. No tables (they are added for you), no
 images, no CSS beyond inline `style` if needed. Write for a bettor in plain English, short sentences.
 
-A "Weak lean: teams covering 30% or less" table (from `tonight[].cold_ats_lean`) is added
-automatically after your narrative. You may mention it in one sentence under Tonight, but never call it
-a pick or a play.
+A "Weak leans tonight" table (from `tonight[].cold_ats_lean` and `tonight[].premium_lean`) is added
+automatically after your narrative. Games where the same team has both signals are starred
+(`premium_lean.same_team_also_cold`, count in `meta.both_signals_games`). You may mention these in one or
+two sentences under Tonight (say which team has both signals), but never call them picks or plays.
 
 Sections, in this order:
 

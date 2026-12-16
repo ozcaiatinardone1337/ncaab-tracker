@@ -98,20 +98,45 @@ def tables(facts):
         out.append('<p style="font-size:12px;color:#666">No result available yet for: '
                    + esc(", ".join(facts["meta"]["recap_results_not_available"])) + ".</p>")
     S = facts["tonight"]
-    C = [(G, e) for G in S for e in G.get("cold_ats_lean", [])]
-    if C:
-        out.append('<h3 style="font-family:Arial,sans-serif">Weak lean: teams covering 30% or less</h3>')
+    rows = []   # (G, team, cold entry or None, premium entry or None)
+    for G in S:
+        teams = {e["team"]: [e, None] for e in G.get("cold_ats_lean", [])}
+        p = G.get("premium_lean")
+        if p:
+            teams.setdefault(p["team"], [None, None])[1] = p
+        for tm, (c, pr) in teams.items():
+            rows.append((G, tm, c, pr))
+    if rows:
+        rank = lambda r: 0 if (r[2] and r[3]) else 1
+        rows.sort(key=rank)
+        out.append('<h3 style="font-family:Arial,sans-serif">Weak leans tonight</h3>')
+        if any(r[2] and r[3] for r in rows):
+            out.append('<p style="font-size:13px"><b>&#9733; Both signals:</b> the starred team has covered 30% or less '
+                       "AND the market rates it 6+ points further above its results than its opponent.</p>")
         out.append('<table class="r">')
-        out.append("<tr><th>Tip (ET)</th><th>Game</th><th>Team</th><th>ATS</th><th>ATS streak</th><th>DraftKings (team)</th></tr>")
-        for G, e in C:
+        out.append("<tr><th></th><th>Tip (ET)</th><th>Game</th><th>Team</th><th>Signal</th><th>DraftKings (team)</th></tr>")
+        for G, tm, c, pr in rows:
             game = f'{esc(G["away"])} {"vs" if G["neutral"] else "at"} {esc(G["home"])}'
-            both = " (both teams qualify)" if e.get("opponent_also_cold") else ""
-            out.append(f'<tr><td>{esc(G["tip_et"])}</td><td>{game}</td><td>{esc(e["team"])}{both}</td>'
-                       f'<td>{esc(e["ats"])}</td><td>{esc(e["ats_streak"] or "")}</td><td>{esc(e["dk_line_team"] or "no line")}</td></tr>')
+            sig = []
+            if c:
+                sig.append(f'Covering 30% or less ({esc(c["ats"])}, streak {esc(c["ats_streak"] or "-")})')
+            if pr:
+                sig.append(f'Market premium gap {esc(pr["premium_gap"])} pts')
+            conflict = ""
+            other = G.get("premium_lean")
+            if c and not pr and other and other["team"] != tm:
+                conflict = " <i>(premium gap favors the opponent: signals conflict)</i>"
+            if c and len(G.get("cold_ats_lean", [])) == 2:
+                conflict += " <i>(both teams covering 30% or less)</i>"
+            line = (c or {}).get("dk_line_team") or (pr or {}).get("dk_line_team") or "no line"
+            star = "&#9733;" if (c and pr) else ""
+            out.append(f'<tr><td>{star}</td><td>{esc(G["tip_et"])}</td><td>{game}</td><td><b>{esc(tm)}</b></td>'
+                       f'<td>{"<br>".join(sig)}{conflict}</td><td>{esc(line)}</td></tr>')
         out.append("</table>")
-        out.append('<p style="font-size:12px;color:#666">Teams that have covered 30% or less of 8+ games this season. '
-                   "In past seasons such teams covered about 52.7% of the time (2013-2020 and again in 2022-2023), "
-                   "barely above the 52.4% needed at -110, and not proven. A tie-breaker for your own read, not a pick.</p>")
+        out.append('<p style="font-size:12px;color:#666">Covering 30% or less (8+ games): covered 52.7% in 2013-2020 and 52.7% in '
+                   "held-out 2022-2023. Market premium gap 6+ (how much further the betting lines have rated this team above its "
+                   "results than its opponent; both teams 8+ lined games): 57.6% in 2013-2020, 54.8% in held-out 2022-2023. "
+                   "Break-even at -110 is 52.4%. Neither is proven on its own: tie-breakers for your own read, not picks.</p>")
     if S:
         out.append(f'<h3 style="font-family:Arial,sans-serif">Full slate, {esc(facts["meta"]["today_text"])}</h3>')
         out.append('<table class="r">')

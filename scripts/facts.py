@@ -18,6 +18,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_sheet as B  # noqa: E402
+import underperformers as U  # noqa: E402
 
 REPO = B.REPO
 PRIV = REPO / "private"
@@ -64,6 +65,8 @@ def main(run_date: date):
     d1 = B.d1_teams(g)
     d1set = set(d1.team_id)
     rat, hca = B.ratings(fin, d1set)
+    # market premium (tested 2026-12-16): market-implied rating minus results rating, from closing lines
+    prem_tab, _ = U.market_and_results(g, L, d1set)
     t = B.team_rows(g)
     T = pd.read_csv(REPO / "data/teams.csv", dtype=str, keep_default_na=False)
     T["tid"] = T["ESPN team page"].str.rstrip("/").str.split("/").str[-1].astype(int)
@@ -231,6 +234,22 @@ def main(run_date: date):
             for e in cold:
                 e["opponent_also_cold"] = True
         G["cold_ats_lean"] = cold
+        # premium lean: team whose market premium exceeds the opponent's by 6+ (both teams 8+ lined D-I games)
+        G["premium_lean"] = None
+        if x.home_id in prem_tab.index and x.away_id in prem_tab.index \
+                and prem_tab.n_lined[x.home_id] >= 8 and prem_tab.n_lined[x.away_id] >= 8:
+            edge = float(prem_tab.prem[x.home_id] - prem_tab.prem[x.away_id])
+            if abs(edge) >= 6:
+                side = "home" if edge > 0 else "away"
+                tm = x.home if side == "home" else x.away
+                team_line = None if dk is None else (dk if side == "home" else -dk)
+                G["premium_lean"] = {
+                    "team": tm, "premium_gap": num(abs(edge)),
+                    "team_premium": num(prem_tab.prem[x.home_id if side == "home" else x.away_id]),
+                    "opponent_premium": num(prem_tab.prem[x.away_id if side == "home" else x.home_id]),
+                    "dk_line_team": signed(team_line),
+                    "same_team_also_cold": any(e["team"] == tm for e in cold),
+                    "opponent_is_cold": any(e["team"] != tm for e in cold)}
         G["notes"] = notes
         tonight.append(G)
 
@@ -243,6 +262,8 @@ def main(run_date: date):
         "tonight_games": len(tonight), "tonight_games_with_dk_line": sum(1 for G in tonight if G["dk_line_home"]),
         "home_court_edge_in_my_ratings": round(hca, 1),
         "cold_ats_lean_games": sum(1 for G in tonight if G["cold_ats_lean"]),
+        "premium_lean_games": sum(1 for G in tonight if G["premium_lean"]),
+        "both_signals_games": sum(1 for G in tonight if G["premium_lean"] and G["premium_lean"]["same_team_also_cold"]),
         "odds_api": odds_summary,
         "sheet_link": "https://docs.google.com/spreadsheets/d/12TI6YpZ0QIwGPht2ZiZjvkrVfVUv1OyzHHXMWcmv9xw/edit",
     }

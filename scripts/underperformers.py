@@ -41,11 +41,10 @@ def fit(A, y, k, lam=2.0):
     return r, s[k]
 
 
-def main():
-    G, _ = b.load_games()
-    L = b.load_lines()
-    d1 = set(b.d1_teams(G).team_id)
-    g = G.merge(L, on="game_id", how="left")
+def market_and_results(G, L, d1):
+    """Market-implied and results ratings from all final D-I vs D-I games with a closing line.
+    Returns (table indexed by team id: mkt, res, prem, res_rank, mkt_rank, n_lined), info dict."""
+    g = G.merge(L, on="game_id", how="left") if "spread_close" not in G.columns else G
     f = g[(g.status == "STATUS_FINAL") & g.home_id.isin(d1) & g.away_id.isin(d1) & g.spread_close.notna()]
     ids = sorted(d1)
     idx = {t: i for i, t in enumerate(ids)}
@@ -56,10 +55,26 @@ def main():
     A[:, k] = (~f.neutral).astype(float)
     mkt, hca_m = fit(A, -f.spread_close.values.astype(float), k)
     res, hca_r = fit(A, (f.home_score - f.away_score).clip(-30, 30).values.astype(float), k)
-
-    # sanity checks: the market fit should reproduce the closing lines closely, and home court be sane
     fitted = A @ np.append(mkt, hca_m)
     mae = float(np.mean(np.abs(fitted + f.spread_close.values)))
+    tab = pd.DataFrame({"mkt": mkt, "res": res}, index=ids)
+    tab["prem"] = tab.mkt - tab.res
+    tab["res_rank"] = tab.res.rank(ascending=False, method="min").astype(int)
+    tab["mkt_rank"] = tab.mkt.rank(ascending=False, method="min").astype(int)
+    tab["n_lined"] = pd.concat([f.home_id, f.away_id]).value_counts().reindex(ids).fillna(0).astype(int)
+    return tab, {"n": n, "hca_m": hca_m, "hca_r": hca_r, "mae": mae}
+
+
+def main():
+    G, _ = b.load_games()
+    L = b.load_lines()
+    d1 = set(b.d1_teams(G).team_id)
+    tab, info = market_and_results(G, L, d1)
+    n, hca_m, hca_r, mae = info["n"], info["hca_m"], info["hca_r"], info["mae"]
+    ids = list(tab.index)
+    mkt, res = tab.mkt.values, tab.res.values
+
+    # sanity checks: the market fit should reproduce the closing lines closely, and home court be sane
     problems = []
     if n < 500:
         problems.append(f"only {n} games with closing lines")
