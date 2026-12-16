@@ -56,31 +56,6 @@ def load_json(p, default):
     return json.loads(p.read_text()) if p.exists() else default
 
 
-HOT_PTS = 0.07       # flag: FG% or 3P% at least 7 percentage points above the D-I average
-HOT_MIN_GAMES = 6
-
-
-def shooting_table(fin, d1set):
-    """Season shooting per D-I team in D-I vs D-I games, from the box scores stored with the lines."""
-    import gzip
-    ids = set(fin[fin.home_id.isin(d1set) & fin.away_id.isin(d1set)].game_id.astype(int))
-    rows = []
-    with gzip.open(REPO / "data/lines/espn_odds_2027.jsonl.gz", "rt") as f:
-        for r in map(json.loads, f):
-            if r["game_id"] in ids and len(r.get("box") or []) == 2:
-                for b in r["box"]:
-                    rows.append({**b, "game_id": r["game_id"]})
-    d = pd.DataFrame(rows)
-    if d.empty:
-        return pd.DataFrame(), {}
-    tot = d.groupby("team_id")[["fgm", "fga", "tpm", "tpa"]].sum()
-    tot["games"] = d.groupby("team_id").game_id.nunique()
-    tot["fg"] = tot.fgm / tot.fga
-    tot["p3"] = tot.tpm / tot.tpa
-    avg = {"fg": d.fgm.sum() / d.fga.sum(), "p3": d.tpm.sum() / d.tpa.sum()}
-    return tot, avg
-
-
 def main(run_date: date):
     recap_date = run_date - timedelta(days=1)
     g, conf_names = B.load_games()
@@ -92,7 +67,6 @@ def main(run_date: date):
     rat, hca = B.ratings(fin, d1set)
     # market premium (tested 2026-12-16): market-implied rating minus results rating, from closing lines
     prem_tab, _ = U.market_and_results(g, L, d1set)
-    shoot, shoot_avg = shooting_table(fin, d1set)
     t = B.team_rows(g)
     T = pd.read_csv(REPO / "data/teams.csv", dtype=str, keep_default_na=False)
     T["tid"] = T["ESPN team page"].str.rstrip("/").str.split("/").str[-1].astype(int)
@@ -260,17 +234,6 @@ def main(run_date: date):
             for e in cold:
                 e["opponent_also_cold"] = True
         G["cold_ats_lean"] = cold
-        # hot shooting (information, untested): FG% or 3P% 7+ points above the D-I average
-        hot = []
-        for side, tid in (("home", x.home_id), ("away", x.away_id)):
-            if tid in shoot.index and shoot.games[tid] >= HOT_MIN_GAMES:
-                fg, p3 = shoot.fg[tid], shoot.p3[tid]
-                if fg >= shoot_avg["fg"] + HOT_PTS or p3 >= shoot_avg["p3"] + HOT_PTS:
-                    hot.append({"team": x.home if side == "home" else x.away,
-                                "fg_pct": num(100 * fg), "three_pct": num(100 * p3),
-                                "fg_hot": bool(fg >= shoot_avg["fg"] + HOT_PTS),
-                                "three_hot": bool(p3 >= shoot_avg["p3"] + HOT_PTS)})
-        G["hot_shooting"] = hot
         # premium lean: team whose market premium exceeds the opponent's by 6+ (both teams 8+ lined D-I games)
         G["premium_lean"] = None
         if x.home_id in prem_tab.index and x.away_id in prem_tab.index \
@@ -293,9 +256,6 @@ def main(run_date: date):
             sig[e["team"]].append("cold")
         if G["premium_lean"]:
             sig[G["premium_lean"]["team"]].append("premium")
-        for h in hot:
-            other = x.away if h["team"] == x.home else x.home
-            sig[other].append("opponent_hot_shooting")
         G["signals_by_team"] = {k: v for k, v in sig.items() if v}
         G["notes"] = notes
         tonight.append(G)
@@ -312,8 +272,6 @@ def main(run_date: date):
         "premium_lean_games": sum(1 for G in tonight if G["premium_lean"]),
         "both_signals_games": sum(1 for G in tonight if G["premium_lean"] and G["premium_lean"]["same_team_also_cold"]),
         "games_with_2plus_signals_one_side": sum(1 for G in tonight if any(len(v) >= 2 for v in G["signals_by_team"].values())),
-        "di_fg_pct": num(100 * shoot_avg["fg"]) if shoot_avg else None,
-        "di_three_pct": num(100 * shoot_avg["p3"]) if shoot_avg else None,
         "odds_api": odds_summary,
         "sheet_link": "https://docs.google.com/spreadsheets/d/12TI6YpZ0QIwGPht2ZiZjvkrVfVUv1OyzHHXMWcmv9xw/edit",
     }

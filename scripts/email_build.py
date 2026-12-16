@@ -99,10 +99,8 @@ def tables(facts):
                    + esc(", ".join(facts["meta"]["recap_results_not_available"])) + ".</p>")
     S = facts["tonight"]
     rows = []   # (n signals, G, team, [reasons])
-    avg = facts["meta"]
     for G in S:
         cold = {e["team"]: e for e in G.get("cold_ats_lean", [])}
-        hot = {h["team"]: h for h in G.get("hot_shooting", [])}
         p = G.get("premium_lean")
         for tm, kinds in (G.get("signals_by_team") or {}).items():
             why = []
@@ -111,15 +109,6 @@ def tables(facts):
                 why.append(f'Covering 30% or less ({esc(c["ats"])}, streak {esc(c["ats_streak"] or "-")})')
             if "premium" in kinds:
                 why.append(f'Market premium gap {esc(p["premium_gap"])} pts')
-            if "opponent_hot_shooting" in kinds:
-                opp = G["away"] if tm == G["home"] else G["home"]
-                h = hot[opp]
-                bits = []
-                if h["fg_hot"]:
-                    bits.append(f'FG {esc(h["fg_pct"])}%')
-                if h["three_hot"]:
-                    bits.append(f'3P {esc(h["three_pct"])}%')
-                why.append(f'Opponent {esc(opp)} shooting hot ({", ".join(bits)}; regression, untested)')
             line = G["dk_line_home"]
             team_line = "no line"
             if line:
@@ -145,9 +134,7 @@ def tables(facts):
         out.append('<p style="font-size:12px;color:#666">Covering 30% or less (8+ games): covered 52.7% in 2013-2020 and 52.7% in '
                    "held-out 2022-2023. Market premium gap 6+ (how much further the betting lines have rated this team above its "
                    "results than its opponent; both teams 8+ lined games): 57.6% in 2013-2020, 54.8% in held-out 2022-2023. "
-                   f'Opponent shooting hot: season FG% or 3P% 7+ points above the D-I average (now {esc(avg.get("di_fg_pct"))}% / '
-                   f'{esc(avg.get("di_three_pct"))}%), D-I games only; NOT tested. '
-                   "Break-even at -110 is 52.4%. None is proven on its own: tie-breakers for your own read, not picks.</p>")
+                   "Break-even at -110 is 52.4%. Neither is proven on its own: tie-breakers for your own read, not picks.</p>")
     if S:
         out.append(f'<h3 style="font-family:Arial,sans-serif">Full slate, {esc(facts["meta"]["today_text"])}</h3>')
         out.append('<table class="r">')

@@ -41,10 +41,9 @@ Use simple HTML: `<h2>`, `<h3>`, `<p>`, `<b>`, `<ul><li>`. No tables (they are a
 images, no CSS beyond inline `style` if needed. Write for a bettor in plain English, short sentences.
 
 A "Weak leans tonight" table is added automatically after your narrative. It lists, per team, the signals
-pointing to it (`tonight[].signals_by_team`: cold = covering 30% or less, premium = market premium gap 6+,
-opponent_hot_shooting = the opponent's season FG% or 3P% is 7+ points above the D-I average, untested).
+pointing to it (`tonight[].signals_by_team`: cold = covering 30% or less, premium = market premium gap 6+).
 Teams with 2 or more signals are starred. You may mention starred teams in one or two sentences under Tonight
-(name the team and its signals), but never call them picks or plays, and say the shooting signal is untested.
+(name the team and its signals), but never call them picks or plays.
 
 Sections, in this order:
 
