@@ -87,7 +87,8 @@ for _, g in fin.iterrows():
                          opp=g[f"{'away' if side == 'home' else 'home'}_location"], d=g.d, gid=int(g.game_id),
                          site=site, me=me, op=op,
                          conf=bool(g.conference_competition) and not (isinstance(g.notes_headline, str) and g.notes_headline.strip() != '' and g.d.month in (11, 12)), sp=sp, so=so,
-                         tot=o[2], recs=g[f"{side}_records"]))
+                         tot=o[2], recs=g[f"{side}_records"],
+                         vac=isinstance(g.notes_headline, str) and "win vacated" in g.notes_headline.lower()))
 R = pd.DataFrame(rows).sort_values(["tid", "d", "gid"])
 
 T = pd.read_csv(REPO / "teams.csv", dtype=str, keep_default_na=False)
@@ -144,7 +145,13 @@ for _, t in T.iterrows():
             problems[col].append((t.Team, t[col], v))
     # ESPN's own split records on the team's latest game (post-game) as an outside check
     m = dict(re.findall(r"'type': '(\w+)', 'summary': '(\d+-\d+)'", str(last.recs)))
-    if "total" in m and m["total"].replace("-", D) != exp["Record"]:
+    # ESPN drops wins it marks "<team> win vacated" from its official record; we count on-court
+    # results. Accept the difference only if it is exactly those vacated wins.
+    nvac = int((x.vac & w).sum())
+    exp_official = wl(w.sum() - nvac, (~w).sum())
+    if nvac and "total" in m and m["total"].replace("-", D) == exp_official:
+        print(f"NOTE: {t.Team}: ESPN official record {m['total']} excludes {nvac} vacated win(s); tracker shows on-court {exp['Record']}")
+    elif "total" in m and m["total"].replace("-", D) != exp["Record"]:
         problems["Record vs ESPN"].append((t.Team, exp["Record"], m["total"]))
     if "vsconf" in m and m["vsconf"].replace("-", D) != exp["Conf"]:
         problems["Conf vs ESPN"].append((t.Team, exp["Conf"], m["vsconf"]))
