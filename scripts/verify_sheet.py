@@ -116,7 +116,8 @@ def fmt1(x):
 
 checked = defaultdict(int)
 for _, t in T.iterrows():
-    x = R[R.tid == t.tid]
+    xall = R[R.tid == t.tid]
+    x = xall[~(xall.vac & (xall.me > xall.op))]   # ESPN official record: vacated wins removed
     w = (x.me > x.op)
     exp = {}
     exp["Record"] = wl(w.sum(), (~w).sum())
@@ -128,15 +129,15 @@ for _, t in T.iterrows():
     res = ["W" if a > b else "L" for a, b in zip(x.me, x.op)]
     exp["Streak"] = streak(res)
     exp["Last 10"] = wl(res[-10:].count("W"), res[-10:].count("L"))
-    exp["Avg margin"] = fmt1((x.me - x.op).mean())
-    a = x[x.sp.notna()]
+    exp["Avg margin"] = fmt1((xall.me - xall.op).mean())
+    a = xall[xall.sp.notna()]
     cov = ["W" if m - o + sp > 0 else ("L" if m - o + sp < 0 else "P") for m, o, sp in zip(a.me, a.op, a.sp)]
     pushes = cov.count("P")
     exp["ATS"] = wl(cov.count("W"), cov.count("L")) + (f"{D}{pushes}" if pushes else "")
     exp["ATS L10"] = wl(cov[-10:].count("W"), cov[-10:].count("L"))
     exp["ATS streak"] = streak(cov)
     exp["Avg vs line"] = fmt1((a.me - a.op + a.sp).mean()) if len(a) else ""
-    last = x.iloc[-1]
+    last = xall.iloc[-1]
     exp["Last game"] = (f"{'W' if last.me > last.op else 'L'} {last.me}-{last.op} "
                         f"{'@' if last.site == 'A' else 'vs'} {last.opp} ({last.d:%b %d})")
     for col, v in exp.items():
@@ -145,13 +146,7 @@ for _, t in T.iterrows():
             problems[col].append((t.Team, t[col], v))
     # ESPN's own split records on the team's latest game (post-game) as an outside check
     m = dict(re.findall(r"'type': '(\w+)', 'summary': '(\d+-\d+)'", str(last.recs)))
-    # ESPN drops wins it marks "<team> win vacated" from its official record; we count on-court
-    # results. Accept the difference only if it is exactly those vacated wins.
-    nvac = int((x.vac & w).sum())
-    exp_official = wl(w.sum() - nvac, (~w).sum())
-    if nvac and "total" in m and m["total"].replace("-", D) == exp_official:
-        print(f"NOTE: {t.Team}: ESPN official record {m['total']} excludes {nvac} vacated win(s); tracker shows on-court {exp['Record']}")
-    elif "total" in m and m["total"].replace("-", D) != exp["Record"]:
+    if "total" in m and m["total"].replace("-", D) != exp["Record"]:
         problems["Record vs ESPN"].append((t.Team, exp["Record"], m["total"]))
     if "vsconf" in m and m["vsconf"].replace("-", D) != exp["Conf"]:
         problems["Conf vs ESPN"].append((t.Team, exp["Conf"], m["vsconf"]))

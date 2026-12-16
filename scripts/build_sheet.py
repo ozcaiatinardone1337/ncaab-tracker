@@ -46,6 +46,8 @@ def load_games() -> pd.DataFrame:
         "home_rank": d.home_current_rank.where(d.home_current_rank <= 25),
         "away_rank": d.away_current_rank.where(d.away_current_rank <= 25),
         "tip_utc": d.date,
+        # ESPN marks forfeited results "<team> win vacated"; its official record drops that win
+        "vacated": d.get("notes_headline", pd.Series("", index=d.index)).fillna("").str.lower().str.contains("win vacated"),
     })
     conf_names = (d[d.conference_competition.fillna(False)].dropna(subset=["groups_name"])
                   .groupby("home_conference_id").groups_name.agg(lambda s: s.mode().iat[0]))
@@ -97,6 +99,7 @@ def team_rows(g: pd.DataFrame) -> pd.DataFrame:
                  rank=g.away_rank, opp_rank=g.home_rank, spread=-g.spread_close, spread_open=-g.spread_open)
     t = pd.concat([h, a], ignore_index=True)
     t["margin"] = t.pts - t.opp_pts
+    t["vac_win"] = t.vacated.fillna(False).astype(bool) & (t.margin > 0)
     t["vs_line"] = t.margin + t.spread
     t["total_pts"] = t.pts + t.opp_pts
     return t.sort_values(["team_id", "date", "game_id"]).reset_index(drop=True)
@@ -163,8 +166,9 @@ def build(today: date):
     for _, tm in d1.iterrows():
         tid = tm.team_id
         x = tf[tf.team_id == tid]
-        wl = np.where(x.margin > 0, "W", "L").tolist()
-        conf = x[x.conf_game]
+        xr = x[~x.vac_win]          # win-loss columns follow ESPN's official record (vacated wins removed)
+        wl = np.where(xr.margin > 0, "W", "L").tolist()
+        conf = xr[xr.conf_game]
         ats = x[x.spread.notna()]
         ats_res = np.where(ats.vs_line > 0, "W", np.where(ats.vs_line < 0, "L", "P")).tolist()
         nx = upcoming[upcoming.team_id == tid].head(1)
@@ -175,11 +179,11 @@ def build(today: date):
         row = {
             "team_id": tid, "Team": tm.team, "Conference": conf_names.get(tm.conf, ""),
             "AP": int(rank) if pd.notna(rank) else None,
-            "Record": rec((x.margin > 0).sum(), (x.margin < 0).sum()),
+            "Record": rec((xr.margin > 0).sum(), (xr.margin < 0).sum()),
             "Conf": rec((conf.margin > 0).sum(), (conf.margin < 0).sum()),
-            "Home": rec(((x.site == "H") & (x.margin > 0)).sum(), ((x.site == "H") & (x.margin < 0)).sum()),
-            "Away": rec(((x.site == "A") & (x.margin > 0)).sum(), ((x.site == "A") & (x.margin < 0)).sum()),
-            "Neutral": rec(((x.site == "N") & (x.margin > 0)).sum(), ((x.site == "N") & (x.margin < 0)).sum()),
+            "Home": rec(((xr.site == "H") & (xr.margin > 0)).sum(), ((xr.site == "H") & (xr.margin < 0)).sum()),
+            "Away": rec(((xr.site == "A") & (xr.margin > 0)).sum(), ((xr.site == "A") & (xr.margin < 0)).sum()),
+            "Neutral": rec(((xr.site == "N") & (xr.margin > 0)).sum(), ((xr.site == "N") & (xr.margin < 0)).sum()),
             "Streak": streak(wl),
             "Last 10": rec(wl[-10:].count("W"), wl[-10:].count("L")),
             "Avg margin": round(x.margin.mean(), 1) if len(x) else None,
@@ -313,7 +317,7 @@ COLS = ["Team", "Conference", "AP", "Record", "Conf", "Home", "Away", "Neutral",
 NOTES = [
     ("Column", "What it means"),
     ("AP", "AP Top 25 rank as ESPN lists it for the team's next (or last) game. Blank = unranked."),
-    ("Record / Conf / Home / Away / Neutral", "Straight-up wins and losses, including games against non-D-I opponents."),
+    ("Record / Conf / Home / Away / Neutral", "Straight-up wins and losses, including games against non-D-I opponents. ESPN official record: wins ESPN lists as vacated are left out (streak and last 10 too)."),
     ("Streak", "Current win (W) or loss (L) streak."),
     ("Avg margin", "Average points scored minus allowed, all games."),
     ("Rating", "My strength rating: points better than an average D-I team on a neutral floor, adjusted for opponents. Built from D-I vs D-I scores only, blowouts capped at 30. Early in the season it moves a lot."),
