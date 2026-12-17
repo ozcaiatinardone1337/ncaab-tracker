@@ -117,24 +117,31 @@ def tables(facts):
                 team_line = f"{v:+g}"
             rows.append((len(kinds), G, tm, why, team_line))
     if rows:
-        rows.sort(key=lambda r: -r[0])
+        # Premium-gap rows first (largest gap first), then cold-only rows. No stars: in 2013-2020 the two signals
+        # overlapped (cold is mostly the premium in disguise) and games where both agreed did not do better.
+        def gap(G, tm):
+            p = G.get("premium_lean")
+            return float(p["premium_gap"]) if p and p["team"] == tm else 0.0
+        rows.sort(key=lambda r: (-gap(r[1], r[2]), r[1]["tip_et"]))
         out.append('<h3 style="font-family:Arial,sans-serif">Weak leans tonight</h3>')
-        if any(r[0] >= 2 for r in rows):
-            out.append('<p style="font-size:13px"><b>&#9733; = 2 or more signals point to the same team.</b> '
-                       "Starred rows come first.</p>")
+        out.append('<p style="font-size:13px">Sorted by the market premium gap, the stronger signal. '
+                   "<b>Both</b> = the cold and premium signals point to the same team.</p>")
         out.append('<table class="r">')
-        out.append("<tr><th></th><th>Signals</th><th>Tip (ET)</th><th>Game</th><th>Team the signals favor</th>"
+        out.append("<tr><th>Signal</th><th>Tip (ET)</th><th>Game</th><th>Team the signal favors</th>"
                    "<th>Why</th><th>DraftKings (team)</th></tr>")
         for n_sig, G, tm, why, team_line in rows:
             game = f'{esc(G["away"])} {"vs" if G["neutral"] else "at"} {esc(G["home"])}'
-            star = "&#9733;" if n_sig >= 2 else ""
-            out.append(f'<tr><td>{star}</td><td>{n_sig}</td><td>{esc(G["tip_et"])}</td><td>{game}</td><td><b>{esc(tm)}</b></td>'
+            kinds = (G.get("signals_by_team") or {}).get(tm, [])
+            label = "<b>Both</b>" if n_sig >= 2 else ("Premium gap" if "premium" in kinds else "Cold")
+            out.append(f'<tr><td>{label}</td><td>{esc(G["tip_et"])}</td><td>{game}</td><td><b>{esc(tm)}</b></td>'
                        f'<td>{"<br>".join(why)}</td><td>{esc(team_line)}</td></tr>')
         out.append("</table>")
-        out.append('<p style="font-size:12px;color:#666">Covering 30% or less (8+ games): covered 52.7% in 2013-2020 and 52.7% in '
-                   "held-out 2022-2023. Market premium gap 6+ (how much further the betting lines have rated this team above its "
-                   "results than its opponent; both teams 8+ lined games): 57.6% in 2013-2020, 54.8% in held-out 2022-2023. "
-                   "Break-even at -110 is 52.4%. Neither is proven on its own: tie-breakers for your own read, not picks.</p>")
+        out.append('<p style="font-size:12px;color:#666">Market premium gap 6+ (how much further the betting lines have rated this '
+                   "team above its results than its opponent; both teams 8+ lined games): 57.6% in 2013-2020, 54.8% in held-out "
+                   "2022-2023. Covering 30% or less (8+ games): 52.7% in both, but mostly the premium signal in disguise "
+                   "(about 51% once the premium is taken out). When both pointed the same way in 2013-2020 the team covered 54.0%, "
+                   "versus 59.5% for a premium gap alone, so <b>Both</b> is not extra confidence. Break-even at -110 is 52.4%. "
+                   "Tie-breakers for your own read, not picks.</p>")
     if S:
         out.append(f'<h3 style="font-family:Arial,sans-serif">Full slate, {esc(facts["meta"]["today_text"])}</h3>')
         out.append('<table class="r">')

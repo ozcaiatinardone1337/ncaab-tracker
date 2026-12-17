@@ -42,8 +42,9 @@ images, no CSS beyond inline `style` if needed. Write for a bettor in plain Engl
 
 A "Weak leans tonight" table is added automatically after your narrative. It lists, per team, the signals
 pointing to it (`tonight[].signals_by_team`: cold = covering 30% or less, premium = market premium gap 6+).
-Teams with 2 or more signals are starred. You may mention starred teams in one or two sentences under Tonight
-(name the team and its signals), but never call them picks or plays.
+Rows are sorted by premium gap; a team with both signals is labeled "Both". Do not call "Both" stronger: in testing,
+games where both agreed did no better than premium alone. You may mention the largest premium gaps in one or two
+sentences under Tonight (name the team and the gap), but never call them picks or plays.
 
 Sections, in this order:
 
