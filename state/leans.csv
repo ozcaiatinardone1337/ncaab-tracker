@@ -1,0 +1,14 @@
+date,game_id,team,signal,premium_gap,untested
+2026-12-17,401906812,Oklahoma,Both,8.2,True
+2026-12-17,401909691,Duke,Premium gap,11.3,True
+2026-12-17,401924957,Nicholls,Cold,,False
+2026-12-18,401909804,Little Rock,Cold,,False
+2026-12-18,401911353,Florida,Premium gap,6.1,False
+2026-12-18,401916294,Missouri,Premium gap,7.8,False
+2026-12-18,401918984,East Carolina,Cold,,False
+2026-12-18,401919012,Tulane,Premium gap,6.4,False
+2026-12-18,401919765,Loyola Maryland,Premium gap,8.2,False
+2026-12-18,401919790,Saint Peter's,Cold,,False
+2026-12-18,401922035,Pepperdine,Cold,,False
+2026-12-18,401922514,Bradley,Cold,,False
+2026-12-18,401928401,Arkansas-Pine Bluff,Cold,,False

@@ -83,6 +83,39 @@ BIG_FAV = 15   # leans on favorites this big are shown last and labeled Untested
 def tables(facts):
     td, th = "", ""     # styled by the <style> block in main()
     out = []
+    LR = facts.get("lean_results") or []
+    if LR:
+        # Kept apart from the full results so it is obvious which games came from the lean table.
+        out.append('<div style="background:#fff8e1;border:1px solid #e0c46c;padding:8px 12px;margin:8px 0">')
+        out.append(f'<h3 style="font-family:Arial,sans-serif;margin:4px 0">How yesterday\'s weak leans did '
+                   f'({esc(facts["meta"]["recap_date_text"])})</h3>')
+        out.append('<table class="r">')
+        out.append("<tr><th>Signal</th><th>Team the signal favored</th><th>Game</th><th>Final</th>"
+                   "<th>Closing line (team)</th><th>Result</th></tr>")
+        for e in LR:
+            lab = esc(e["signal"]) + (f' {esc(e["premium_gap"])}' if e.get("premium_gap") else "")
+            if e["untested"]:
+                lab += "<br><b>Untested</b> (favored by 15+)"
+            res = esc(e["result"])
+            if e.get("covered") is True:
+                res = f'<b style="color:#1b7a1b">{res}</b>'
+            elif e.get("covered") is False:
+                res = f'<b style="color:#b3261e">{res}</b>'
+            out.append(f'<tr><td>{lab}</td><td><b>{esc(e["team"])}</b></td><td>{esc(e.get("game", ""))}</td>'
+                       f'<td>{esc(e.get("final", ""))}</td><td>{esc(e.get("close_line_team") or "")}</td><td>{res}</td></tr>')
+        out.append("</table>")
+        rec = facts.get("lean_record") or {}
+        parts = []
+        for k in ("Premium gap", "Cold", "Untested"):
+            v = rec.get(k)
+            if v and (v["won"] or v["lost"] or v["push"]):
+                parts.append(f'{k} {v["won"]}{D}{v["lost"]}' + (f'{D}{v["push"]}' if v["push"] else ""))
+        if parts:
+            out.append('<p style="font-size:12px;color:#555;margin:6px 0">Leans against the closing line since '
+                       f'{esc(rec.get("since", ""))}: ' + esc(", ".join(parts)) +
+                       ". Premium gap includes Both; Untested = favored by 15+. Graded at the DraftKings close, "
+                       "not the morning line. A few weeks of results is far too few to judge a signal.</p>")
+        out.append("</div>")
     R = facts["recap"]
     if R:
         out.append(f'<h3 style="font-family:Arial,sans-serif">All results, {esc(facts["meta"]["recap_date_text"])}</h3>')

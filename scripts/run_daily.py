@@ -8,7 +8,8 @@ Steps, stopping at the first failure:
   3. build_sheet.py  build the workbook and data/teams.csv (then underperformers.py: data/underperformers.csv)
   4. verify_sheet.py independent recomputation of every column; must PASS or nothing is published
   5. save the snapshot, write data/status.json, commit and push to GitHub (the sheet pulls from there)
-  6. facts.py        everything the email may say, into private/facts.json
+  6. facts.py        everything the email may say, into private/facts.json; also logs tonight's leans
+                     to state/leans.csv (pushed afterwards) and grades yesterday's
 
 Usage: python scripts/run_daily.py [YYYY-MM-DD] [--no-push] [--offline-odds]   (--offline-odds: reuse the last saved pull, for tests)
 Last line printed is a JSON summary; exit code 0 = data published, 1 = stopped (see "error").
@@ -92,6 +93,18 @@ def main():
 
     run("facts", ["scripts/facts.py", str(run_date)])
     summary["facts"] = json.loads((REPO / "private/facts.json").read_text())["meta"]
+    # Save tonight's lean list (state/leans.csv, no odds in it) so tomorrow's email can grade it.
+    # A failure here only loses that grading; it never blocks the email.
+    if "--no-push" not in sys.argv:
+        git("add", "state/leans.csv")
+        if git("diff", "--cached", "--quiet").returncode != 0:
+            git("commit", "-m", f"Lean log {run_date}")
+            for i in range(4):
+                if git("push", "origin", "HEAD:claude/tracker-data").returncode == 0:
+                    break
+                time.sleep(2 ** (i + 1) * 2)
+            else:
+                summary["warning"] = "lean log not pushed; tomorrow's email will not grade tonight's leans"
     finish(0)
 
 

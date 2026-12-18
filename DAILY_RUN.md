@@ -48,6 +48,11 @@ sentences under Tonight (name the team and the gap), but never call them picks o
 15 or more are labeled "Untested" (almost no history at that size). If you mention one, say it is untested and not
 ideal for this model; never list it among the largest premium gaps.
 
+A boxed "How yesterday's weak leans did" table is also added automatically, above the full results
+(`lean_results`, graded at the DraftKings close; `lean_record` is the running record by signal). Do not repeat
+it game by game. You may give the record in one sentence, but never call the leans picks, and never draw a
+conclusion from a few weeks of results.
+
 Sections, in this order:
 
 1. **Top line** (1 short paragraph). Date, number of games last night and tonight, and a link to the

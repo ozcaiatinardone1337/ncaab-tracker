@@ -260,6 +260,72 @@ def main(run_date: date):
         G["notes"] = notes
         tonight.append(G)
 
+    # ------------------------------------------------------------ lean log: state/leans.csv (public; no odds stored)
+    # Every team in the email's lean table, so the next morning's email can show how they did.
+    LP = REPO / "state/leans.csv"
+    cols = ["date", "game_id", "team", "signal", "premium_gap", "untested"]
+    hist = pd.read_csv(LP, dtype={"date": str}) if LP.exists() else pd.DataFrame(columns=cols)
+    new = []
+    for G in tonight:
+        for tm, kinds in G["signals_by_team"].items():
+            dk = G["dk_line_home"]
+            tl = None if not dk else (float(dk) if tm == G["home"] else -float(dk))
+            p_ = G["premium_lean"] if G["premium_lean"] and G["premium_lean"]["team"] == tm else None
+            new.append({"date": str(run_date), "game_id": G["game_id"], "team": tm,
+                        "signal": "Both" if len(kinds) >= 2 else ("Premium gap" if "premium" in kinds else "Cold"),
+                        "premium_gap": p_["premium_gap"] if p_ else "", "untested": bool(tl is not None and tl <= -15)})
+    hist = pd.concat([hist[hist.date != str(run_date)], pd.DataFrame(new, columns=cols)], ignore_index=True)
+    hist = hist.sort_values(["date", "game_id"], kind="stable")
+    LP.parent.mkdir(exist_ok=True)
+    hist.to_csv(LP, index=False)
+
+    rec_by_id = {G["game_id"]: G for G in recap}
+    gi = g.set_index("game_id")
+
+    def grade(row):
+        """Team's result against the DraftKings closing line: (final text, team line, vs line) or None."""
+        gid = int(row.game_id)
+        R = rec_by_id.get(gid)
+        if R is not None:
+            hs, as_, line = R["home_score"], R["away_score"], R.get("line_home")
+            home, away, final = R["home"], R["away"], R["final"]
+            line = float(line) if line else None
+        elif gid in gi.index and gi.at[gid, "status"] == "STATUS_FINAL":
+            x = gi.loc[gid]
+            hs, as_, home, away = int(x.home_score), int(x.away_score), x.home, x.away
+            line = float(x.spread_close) if pd.notna(x.get("spread_close")) else None
+            final = f"{home} {hs}, {away} {as_}" if hs > as_ else f"{away} {as_}, {home} {hs}"
+        else:
+            return None
+        is_home = row.team == home
+        if line is None:
+            return {"final": final, "team_line": None, "vs_line": None, "home": home, "away": away}
+        tline = line if is_home else -line
+        vs = ((hs - as_) if is_home else (as_ - hs)) + tline
+        return {"final": final, "team_line": signed(tline), "vs_line": vs, "home": home, "away": away}
+
+    lean_results, tally = [], {"Premium gap": [0, 0, 0], "Cold": [0, 0, 0], "Untested": [0, 0, 0]}
+    for _, row in hist[hist.date < str(run_date)].iterrows():
+        r = grade(row)
+        untested = str(row.untested) == "True"
+        if r is not None and r["vs_line"] is not None:
+            k = "Untested" if untested else ("Cold" if row.signal == "Cold" else "Premium gap")
+            tally[k][0 if r["vs_line"] > 0 else (1 if r["vs_line"] < 0 else 2)] += 1
+        if row.date == str(recap_date):
+            e = {"signal": row.signal, "untested": untested, "team": row.team,
+                 "premium_gap": None if pd.isna(row.premium_gap) or row.premium_gap == "" else num(float(row.premium_gap))}
+            if r is None:
+                e["result"] = "result not available yet"
+            else:
+                e.update({"game": f"{r['away']} at {r['home']}", "final": r["final"], "close_line_team": r["team_line"]})
+                v = r["vs_line"]
+                e["result"] = ("no closing line" if v is None else "push" if v == 0 else
+                               f"covered by {num(abs(v))}" if v > 0 else f"missed by {num(abs(v))}")
+                e["covered"] = None if v is None or v == 0 else bool(v > 0)
+            lean_results.append(e)
+    lean_record = {k: {"won": v[0], "lost": v[1], "push": v[2]} for k, v in tally.items()}
+    lean_record["since"] = f"{date.fromisoformat(str(hist.date.min())):%b %-d}" if len(hist) else None
+
     latest_final = fin.date.max()
     meta = {
         "run_date_et": str(run_date), "recap_date": str(recap_date), "recap_date_text": f"{recap_date:%A, %b %-d}",
@@ -275,7 +341,7 @@ def main(run_date: date):
         "odds_api": odds_summary,
         "sheet_link": "https://docs.google.com/spreadsheets/d/12TI6YpZ0QIwGPht2ZiZjvkrVfVUv1OyzHHXMWcmv9xw/edit",
     }
-    facts = {"meta": meta, "recap": recap, "tonight": tonight}
+    facts = {"meta": meta, "recap": recap, "tonight": tonight, "lean_results": lean_results, "lean_record": lean_record}
     facts["meta"]["upsets"] = sum(1 for G in recap if G.get("upset"))
     facts["meta"]["recap_games_with_line"] = sum(1 for G in recap if G.get("line_home"))
     covers = [G for G in recap if G.get("covered_by") is not None]
