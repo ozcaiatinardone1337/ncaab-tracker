@@ -44,8 +44,9 @@ A "Weak leans tonight" table is added automatically after your narrative. It lis
 pointing to it (`tonight[].signals_by_team`: cold = covering 30% or less, premium = market premium gap 6+).
 Rows are sorted by premium gap; a team with both signals is labeled "Both". Do not call "Both" stronger: in testing,
 games where both agreed did no better than premium alone. You may mention the largest premium gaps in one or two
-sentences under Tonight (name the team and the gap), but never call them picks or plays. The table leaves out any
-team favored by 15 or more (the signals are untested there); never mention those teams' signals in the narrative.
+sentences under Tonight (name the team and the gap), but never call them picks or plays. Rows where the team is favored by
+15 or more are labeled "Untested" (almost no history at that size). If you mention one, say it is untested and not
+ideal for this model; never list it among the largest premium gaps.
 
 Sections, in this order:
 

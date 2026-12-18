@@ -77,7 +77,7 @@ def esc(x):
     return html.escape("" if x is None else str(x))
 
 
-BIG_FAV = 15   # leans on favorites this big are left out (see note in tables)
+BIG_FAV = 15   # leans on favorites this big are shown last and labeled Untested
 
 
 def tables(facts):
@@ -102,7 +102,6 @@ def tables(facts):
                    + esc(", ".join(facts["meta"]["recap_results_not_available"])) + ".</p>")
     S = facts["tonight"]
     rows = []   # (n signals, G, team, [reasons])
-    skipped, note = [], ""
     for G in S:
         cold = {e["team"]: e for e in G.get("cold_ats_lean", [])}
         p = G.get("premium_lean")
@@ -119,32 +118,30 @@ def tables(facts):
                 v = float(line)
                 v = v if tm == G["home"] else -v
                 team_line = f"{v:+g}"
-            if team_line != "no line" and float(team_line) <= -BIG_FAV:
-                skipped.append(f'{tm} {team_line}')   # untested: 18 such cases in 2013-2020
-                continue
-            rows.append((len(kinds), G, tm, why, team_line))
-    if skipped:
-        note = ('<p style="font-size:12px;color:#666">Left out, favored by 15 or more: ' + esc(", ".join(skipped)) +
-                ". The signals are untested there: in 2013-2020 a premium gap of 6+ landed on a 15+ point favorite only "
-                "18 times (25+: 4 times, 0-4). Nearly all of its record is underdogs and close games.</p>")
+            untested = team_line != "no line" and float(team_line) <= -BIG_FAV   # 18 such cases in 2013-2020
+            rows.append((len(kinds), G, tm, why, team_line, untested))
     if rows:
         # Premium-gap rows first (largest gap first), then cold-only rows. No stars: in 2013-2020 the two signals
         # overlapped (cold is mostly the premium in disguise) and games where both agreed did not do better.
         def gap(G, tm):
             p = G.get("premium_lean")
             return float(p["premium_gap"]) if p and p["team"] == tm else 0.0
-        rows.sort(key=lambda r: (-gap(r[1], r[2]), r[1]["tip_et"]))
+        rows.sort(key=lambda r: (r[5], -gap(r[1], r[2]), r[1]["tip_et"]))   # untested rows last
         out.append('<h3 style="font-family:Arial,sans-serif">Weak leans tonight</h3>')
         out.append('<p style="font-size:13px">Sorted by the market premium gap, the stronger signal. '
-                   "<b>Both</b> = the cold and premium signals point to the same team.</p>")
+                   "<b>Both</b> = the cold and premium signals point to the same team. "
+                   "<b>Untested</b> rows (team favored by 15+) are at the bottom: not ideal for this model.</p>")
         out.append('<table class="r">')
         out.append("<tr><th>Signal</th><th>Tip (ET)</th><th>Game</th><th>Team the signal favors</th>"
                    "<th>Why</th><th>DraftKings (team)</th></tr>")
-        for n_sig, G, tm, why, team_line in rows:
+        for n_sig, G, tm, why, team_line, untested in rows:
             game = f'{esc(G["away"])} {"vs" if G["neutral"] else "at"} {esc(G["home"])}'
             kinds = (G.get("signals_by_team") or {}).get(tm, [])
             label = "<b>Both</b>" if n_sig >= 2 else ("Premium gap" if "premium" in kinds else "Cold")
-            out.append(f'<tr><td>{label}</td><td>{esc(G["tip_et"])}</td><td>{game}</td><td><b>{esc(tm)}</b></td>'
+            style = ' style="color:#888"' if untested else ""
+            if untested:
+                label += "<br><b>Untested</b> (favored by 15+)"
+            out.append(f'<tr{style}><td>{label}</td><td>{esc(G["tip_et"])}</td><td>{game}</td><td><b>{esc(tm)}</b></td>'
                        f'<td>{"<br>".join(why)}</td><td>{esc(team_line)}</td></tr>')
         out.append("</table>")
         out.append('<p style="font-size:12px;color:#666">Market premium gap 6+ (how much further the betting lines have rated this '
@@ -153,8 +150,10 @@ def tables(facts):
                    "(about 51% once the premium is taken out). When both pointed the same way in 2013-2020 the team covered 54.0%, "
                    "versus 59.5% for a premium gap alone, so <b>Both</b> is not extra confidence. Break-even at -110 is 52.4%. "
                    "Tie-breakers for your own read, not picks.</p>")
-    if note:
-        out.append(note)
+        if any(r[5] for r in rows):
+            out.append('<p style="font-size:12px;color:#666"><b>Untested:</b> the team is favored by 15 or more. In 2013-2020 '
+                       "a premium gap of 6+ landed on a 15+ point favorite only 18 times (25+: 4 times, 0-4); nearly all of "
+                       "its record is underdogs and close games. These rows are not ideal for this model.</p>")
     if S:
         out.append(f'<h3 style="font-family:Arial,sans-serif">Full slate, {esc(facts["meta"]["today_text"])}</h3>')
         out.append('<table class="r">')
