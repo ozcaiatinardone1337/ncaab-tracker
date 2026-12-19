@@ -3,18 +3,18 @@
 "AP": 1,
 "Record": "10-1",
 "Streak": "W8",
-"Rating": 21.4
+"Rating": 21.5
 },
 "248": {
 "AP": 3,
 "Record": "11-1",
 "Streak": "L1",
-"Rating": 17.8
+"Rating": 17.9
 },
 "238": {
 "AP": 8,
-"Record": "11-0",
-"Streak": "W11",
+"Record": "12-0",
+"Streak": "W12",
 "Rating": 17.6
 },
 "328": {
@@ -27,7 +27,7 @@
 "AP": 12,
 "Record": "9-2",
 "Streak": "L1",
-"Rating": 17.0
+"Rating": 16.9
 },
 "12": {
 "AP": 11,
@@ -35,17 +35,23 @@
 "Streak": "W1",
 "Rating": 16.7
 },
+"84": {
+"AP": 13,
+"Record": "13-0",
+"Streak": "W13",
+"Rating": 16.2
+},
 "145": {
 "AP": 20,
 "Record": "10-1",
 "Streak": "W4",
-"Rating": 15.6
+"Rating": 15.7
 },
-"258": {
-"AP": 10,
-"Record": "11-1",
-"Streak": "W2",
-"Rating": 15.2
+"99": {
+"AP": 5,
+"Record": "11-0",
+"Streak": "W11",
+"Rating": 15.3
 },
 "158": {
 "AP": 21,
@@ -53,11 +59,17 @@
 "Streak": "W4",
 "Rating": 15.2
 },
-"84": {
-"AP": 13,
-"Record": "12-0",
-"Streak": "W12",
-"Rating": 15.1
+"258": {
+"AP": 10,
+"Record": "11-1",
+"Streak": "W2",
+"Rating": 15.2
+},
+"2599": {
+"AP": 14,
+"Record": "10-2",
+"Streak": "L1",
+"Rating": 14.2
 },
 "251": {
 "AP": 2,
@@ -71,41 +83,29 @@
 "Streak": "W1",
 "Rating": 14.2
 },
-"2599": {
-"AP": 14,
-"Record": "10-2",
-"Streak": "L1",
-"Rating": 14.2
-},
 "2": {
 "AP": null,
 "Record": "8-3",
 "Streak": "W5",
-"Rating": 13.9
-},
-"99": {
-"AP": 5,
-"Record": "10-0",
-"Streak": "W10",
-"Rating": 13.7
+"Rating": 13.6
 },
 "277": {
 "AP": 22,
 "Record": "10-2",
 "Streak": "W6",
-"Rating": 13.5
+"Rating": 13.4
 },
 "26": {
 "AP": 9,
 "Record": "10-1",
 "Streak": "W4",
-"Rating": 13.5
+"Rating": 13.4
 },
 "150": {
 "AP": 6,
 "Record": "10-2",
 "Streak": "W7",
-"Rating": 13.1
+"Rating": 13.2
 },
 "197": {
 "AP": null,
@@ -115,8 +115,8 @@
 },
 "57": {
 "AP": 7,
-"Record": "9-2",
-"Streak": "W2",
+"Record": "10-2",
+"Streak": "W3",
 "Rating": 13.0
 },
 "30": {
@@ -129,7 +129,7 @@
 "AP": 24,
 "Record": "10-2",
 "Streak": "W2",
-"Rating": 12.8
+"Rating": 12.9
 },
 "93": {
 "AP": null,
@@ -141,7 +141,7 @@
 "AP": 4,
 "Record": "10-1",
 "Streak": "W6",
-"Rating": 12.3
+"Rating": 12.4
 },
 "2132": {
 "AP": null,
@@ -155,41 +155,41 @@
 "Streak": "W1",
 "Rating": 12.0
 },
-"66": {
-"AP": null,
-"Record": "8-3",
-"Streak": "W4",
-"Rating": 12.0
-},
-"221": {
-"AP": null,
-"Record": "11-1",
-"Streak": "W1",
-"Rating": 11.8
-},
-"269": {
-"AP": null,
-"Record": "8-4",
-"Streak": "W4",
-"Rating": 11.6
-},
 "41": {
 "AP": 16,
 "Record": "8-3",
 "Streak": "W3",
 "Rating": 11.6
 },
+"269": {
+"AP": null,
+"Record": "8-4",
+"Streak": "W4",
+"Rating": 11.5
+},
+"66": {
+"AP": null,
+"Record": "9-3",
+"Streak": "W5",
+"Rating": 11.5
+},
 "245": {
 "AP": 23,
 "Record": "11-1",
 "Streak": "W5",
-"Rating": 11.5
+"Rating": 11.4
 },
 "2250": {
 "AP": null,
 "Record": "7-4",
 "Streak": "L1",
-"Rating": 11.2
+"Rating": 11.3
+},
+"221": {
+"AP": null,
+"Record": "12-1",
+"Streak": "W2",
+"Rating": 11.0
 },
 "2628": {
 "AP": null,
@@ -201,19 +201,13 @@
 "AP": null,
 "Record": "8-2",
 "Streak": "W2",
-"Rating": 10.7
-},
-"2272": {
-"AP": null,
-"Record": "13-0",
-"Streak": "W13",
-"Rating": 10.5
+"Rating": 10.6
 },
 "333": {
 "AP": null,
 "Record": "8-4",
 "Streak": "W2",
-"Rating": 10.4
+"Rating": 10.5
 },
 "152": {
 "AP": null,
@@ -233,11 +227,23 @@
 "Streak": "W13",
 "Rating": 9.9
 },
+"2724": {
+"AP": null,
+"Record": "11-2",
+"Streak": "W2",
+"Rating": 9.9
+},
 "194": {
 "AP": null,
 "Record": "7-5",
 "Streak": "W1",
-"Rating": 9.7
+"Rating": 9.8
+},
+"154": {
+"AP": null,
+"Record": "9-3",
+"Streak": "W3",
+"Rating": 9.8
 },
 "135": {
 "AP": null,
@@ -245,28 +251,16 @@
 "Streak": "W1",
 "Rating": 9.7
 },
-"154": {
-"AP": null,
-"Record": "9-3",
-"Streak": "W3",
-"Rating": 9.6
-},
-"259": {
-"AP": null,
-"Record": "9-3",
-"Streak": "W2",
-"Rating": 9.5
-},
-"2724": {
-"AP": null,
-"Record": "10-2",
-"Streak": "W1",
-"Rating": 9.5
-},
 "8": {
 "AP": null,
 "Record": "8-3",
 "Streak": "W4",
+"Rating": 9.5
+},
+"156": {
+"AP": null,
+"Record": "9-3",
+"Streak": "W2",
 "Rating": 9.4
 },
 "2507": {
@@ -275,7 +269,7 @@
 "Streak": "W2",
 "Rating": 9.4
 },
-"156": {
+"259": {
 "AP": null,
 "Record": "9-3",
 "Streak": "W2",
@@ -285,7 +279,7 @@
 "AP": 25,
 "Record": "9-3",
 "Streak": "W1",
-"Rating": 9.2
+"Rating": 9.1
 },
 "87": {
 "AP": null,
@@ -293,23 +287,23 @@
 "Streak": "W2",
 "Rating": 9.1
 },
-"2608": {
-"AP": null,
-"Record": "9-4",
-"Streak": "L1",
-"Rating": 8.9
-},
-"2253": {
+"2540": {
 "AP": null,
 "Record": "10-1",
 "Streak": "W3",
-"Rating": 8.9
+"Rating": 9.0
 },
-"344": {
+"2272": {
 "AP": null,
-"Record": "8-4",
-"Streak": "W1",
-"Rating": 8.8
+"Record": "13-1",
+"Streak": "L1",
+"Rating": 9.0
+},
+"2253": {
+"AP": null,
+"Record": "10-2",
+"Streak": "L1",
+"Rating": 8.9
 },
 "97": {
 "AP": null,
@@ -317,21 +311,15 @@
 "Streak": "W1",
 "Rating": 8.8
 },
-"2670": {
+"344": {
 "AP": null,
-"Record": "9-2",
-"Streak": "W6",
-"Rating": 8.7
+"Record": "8-4",
+"Streak": "W1",
+"Rating": 8.8
 },
 "2752": {
 "AP": null,
 "Record": "9-3",
-"Streak": "W2",
-"Rating": 8.7
-},
-"2540": {
-"AP": null,
-"Record": "9-1",
 "Streak": "W2",
 "Rating": 8.7
 },
@@ -345,7 +333,13 @@
 "AP": null,
 "Record": "8-4",
 "Streak": "W2",
-"Rating": 8.6
+"Rating": 8.7
+},
+"68": {
+"AP": null,
+"Record": "9-3",
+"Streak": "W2",
+"Rating": 8.5
 },
 "2550": {
 "AP": null,
@@ -353,17 +347,17 @@
 "Streak": "W8",
 "Rating": 8.5
 },
+"2670": {
+"AP": null,
+"Record": "9-2",
+"Streak": "W6",
+"Rating": 8.5
+},
 "326": {
 "AP": null,
 "Record": "13-2",
 "Streak": "L1",
-"Rating": 8.4
-},
-"68": {
-"AP": null,
-"Record": "9-3",
-"Streak": "W2",
-"Rating": 8.4
+"Rating": 8.5
 },
 "52": {
 "AP": null,
@@ -371,9 +365,9 @@
 "Streak": "W1",
 "Rating": 8.3
 },
-"164": {
+"2608": {
 "AP": null,
-"Record": "7-4",
+"Record": "10-4",
 "Streak": "W1",
 "Rating": 8.2
 },
@@ -383,10 +377,10 @@
 "Streak": "W5",
 "Rating": 8.2
 },
-"2750": {
+"2440": {
 "AP": null,
-"Record": "9-3",
-"Streak": "W2",
+"Record": "10-2",
+"Streak": "W8",
 "Rating": 8.1
 },
 "153": {
@@ -395,28 +389,46 @@
 "Streak": "W3",
 "Rating": 8.1
 },
+"164": {
+"AP": null,
+"Record": "7-4",
+"Streak": "W1",
+"Rating": 8.1
+},
+"2750": {
+"AP": null,
+"Record": "9-3",
+"Streak": "W2",
+"Rating": 8.1
+},
+"2567": {
+"AP": null,
+"Record": "10-2",
+"Streak": "W4",
+"Rating": 8.0
+},
 "2751": {
 "AP": null,
 "Record": "9-3",
 "Streak": "W1",
 "Rating": 7.9
 },
-"167": {
-"AP": null,
-"Record": "8-2",
-"Streak": "W5",
-"Rating": 7.9
-},
-"2567": {
-"AP": null,
-"Record": "10-2",
-"Streak": "W4",
-"Rating": 7.8
-},
 "130": {
 "AP": null,
 "Record": "7-5",
 "Streak": "W1",
+"Rating": 7.8
+},
+"9": {
+"AP": null,
+"Record": "8-3",
+"Streak": "L1",
+"Rating": 7.7
+},
+"96": {
+"AP": null,
+"Record": "8-3",
+"Streak": "W4",
 "Rating": 7.6
 },
 "183": {
@@ -425,41 +437,17 @@
 "Streak": "W7",
 "Rating": 7.6
 },
-"9": {
+"2166": {
+"AP": null,
+"Record": "11-2",
+"Streak": "W8",
+"Rating": 7.2
+},
+"167": {
 "AP": null,
 "Record": "8-3",
 "Streak": "L1",
-"Rating": 7.6
-},
-"2440": {
-"AP": null,
-"Record": "9-2",
-"Streak": "W7",
-"Rating": 7.6
-},
-"96": {
-"AP": null,
-"Record": "8-3",
-"Streak": "W4",
-"Rating": 7.5
-},
-"2166": {
-"AP": null,
-"Record": "10-2",
-"Streak": "W7",
-"Rating": 7.0
-},
-"235": {
-"AP": null,
-"Record": "7-5",
-"Streak": "L3",
-"Rating": 7.0
-},
-"222": {
-"AP": null,
-"Record": "8-3",
-"Streak": "W3",
-"Rating": 7.0
+"Rating": 7.2
 },
 "61": {
 "AP": null,
@@ -467,23 +455,23 @@
 "Streak": "W2",
 "Rating": 7.0
 },
+"222": {
+"AP": null,
+"Record": "8-3",
+"Streak": "W3",
+"Rating": 6.9
+},
+"235": {
+"AP": null,
+"Record": "7-5",
+"Streak": "L3",
+"Rating": 6.9
+},
 "2483": {
 "AP": null,
 "Record": "7-5",
 "Streak": "W3",
-"Rating": 6.7
-},
-"142": {
-"AP": null,
-"Record": "7-4",
-"Streak": "L3",
-"Rating": 6.6
-},
-"2244": {
-"AP": null,
-"Record": "9-2",
-"Streak": "W2",
-"Rating": 6.5
+"Rating": 6.8
 },
 "2086": {
 "AP": null,
@@ -503,53 +491,35 @@
 "Streak": "L1",
 "Rating": 6.4
 },
-"2509": {
-"AP": null,
-"Record": "6-6",
-"Streak": "W2",
-"Rating": 6.3
-},
 "103": {
 "AP": null,
 "Record": "9-3",
 "Streak": "L1",
 "Rating": 6.3
 },
+"2244": {
+"AP": null,
+"Record": "9-2",
+"Streak": "W2",
+"Rating": 6.3
+},
+"2509": {
+"AP": null,
+"Record": "6-6",
+"Streak": "W2",
+"Rating": 6.2
+},
 "139": {
 "AP": null,
 "Record": "8-4",
 "Streak": "W4",
-"Rating": 6.3
-},
-"98": {
-"AP": null,
-"Record": "8-4",
-"Streak": "W2",
-"Rating": 5.8
+"Rating": 6.1
 },
 "2116": {
 "AP": null,
 "Record": "7-5",
 "Streak": "L2",
-"Rating": 5.8
-},
-"25": {
-"AP": null,
-"Record": "9-3",
-"Streak": "W2",
-"Rating": 5.8
-},
-"46": {
-"AP": null,
-"Record": "9-3",
-"Streak": "W1",
-"Rating": 5.7
-},
-"201": {
-"AP": null,
-"Record": "8-4",
-"Streak": "W3",
-"Rating": 5.7
+"Rating": 5.9
 },
 "38": {
 "AP": null,
@@ -557,22 +527,52 @@
 "Streak": "W1",
 "Rating": 5.7
 },
-"2579": {
+"2547": {
 "AP": null,
-"Record": "9-2",
-"Streak": "L1",
-"Rating": 5.5
+"Record": "9-3",
+"Streak": "W4",
+"Rating": 5.7
+},
+"98": {
+"AP": null,
+"Record": "8-4",
+"Streak": "W2",
+"Rating": 5.7
+},
+"46": {
+"AP": null,
+"Record": "9-3",
+"Streak": "W1",
+"Rating": 5.6
+},
+"25": {
+"AP": null,
+"Record": "9-3",
+"Streak": "W2",
+"Rating": 5.6
 },
 "202": {
 "AP": null,
 "Record": "9-3",
 "Streak": "W5",
-"Rating": 5.5
+"Rating": 5.6
 },
-"2547": {
+"201": {
 "AP": null,
-"Record": "9-3",
-"Streak": "W4",
+"Record": "8-4",
+"Streak": "W3",
+"Rating": 5.6
+},
+"2579": {
+"AP": null,
+"Record": "9-2",
+"Streak": "L1",
+"Rating": 5.4
+},
+"142": {
+"AP": null,
+"Record": "7-5",
+"Streak": "L4",
 "Rating": 5.4
 },
 "2541": {
@@ -581,16 +581,16 @@
 "Streak": "L3",
 "Rating": 5.0
 },
+"2350": {
+"AP": null,
+"Record": "8-4",
+"Streak": "W4",
+"Rating": 4.8
+},
 "179": {
 "AP": null,
 "Record": "9-3",
 "Streak": "W1",
-"Rating": 4.7
-},
-"24": {
-"AP": null,
-"Record": "8-4",
-"Streak": "W2",
 "Rating": 4.6
 },
 "120": {
@@ -599,40 +599,58 @@
 "Streak": "W1",
 "Rating": 4.5
 },
+"2429": {
+"AP": null,
+"Record": "11-2",
+"Streak": "W9",
+"Rating": 4.5
+},
 "301": {
 "AP": null,
 "Record": "9-3",
 "Streak": "W1",
 "Rating": 4.5
 },
-"350": {
+"24": {
 "AP": null,
-"Record": "11-1",
-"Streak": "W7",
+"Record": "9-4",
+"Streak": "W3",
 "Rating": 4.4
 },
 "2006": {
 "AP": null,
 "Record": "8-3",
 "Streak": "W3",
-"Rating": 4.1
+"Rating": 4.2
 },
-"2429": {
+"350": {
 "AP": null,
-"Record": "10-2",
-"Streak": "W8",
-"Rating": 4.0
+"Record": "11-1",
+"Streak": "W7",
+"Rating": 4.2
 },
 "2534": {
 "AP": null,
 "Record": "6-6",
 "Streak": "W1",
-"Rating": 3.9
+"Rating": 4.0
 },
-"119": {
+"300": {
 "AP": null,
-"Record": "7-4",
-"Streak": "W4",
+"Record": "8-3",
+"Streak": "W5",
+"Rating": 3.7
+},
+"256": {
+"AP": null,
+"Record": "8-4",
+"Streak": "W2",
+"Rating": 3.6
+},
+"2561": {
+"AP": null,
+"Record": "10-3",
+"Streak": "W5",
 "Rating": 3.5
 },
 "2377": {
@@ -647,34 +665,22 @@
 "Streak": "L1",
 "Rating": 3.5
 },
+"119": {
+"AP": null,
+"Record": "7-4",
+"Streak": "W4",
+"Rating": 3.4
+},
 "275": {
 "AP": null,
 "Record": "6-5",
 "Streak": "L3",
 "Rating": 3.4
 },
-"213": {
+"2711": {
 "AP": null,
-"Record": "8-4",
-"Streak": "W1",
-"Rating": 3.4
-},
-"2561": {
-"AP": null,
-"Record": "10-3",
-"Streak": "W5",
-"Rating": 3.4
-},
-"256": {
-"AP": null,
-"Record": "8-4",
+"Record": "9-3",
 "Streak": "W2",
-"Rating": 3.4
-},
-"193": {
-"AP": null,
-"Record": "8-2",
-"Streak": "W1",
 "Rating": 3.3
 },
 "2603": {
@@ -683,21 +689,9 @@
 "Streak": "W2",
 "Rating": 3.2
 },
-"2350": {
-"AP": null,
-"Record": "7-4",
-"Streak": "W3",
-"Rating": 3.2
-},
-"257": {
+"213": {
 "AP": null,
 "Record": "8-4",
-"Streak": "W1",
-"Rating": 3.2
-},
-"2711": {
-"AP": null,
-"Record": "8-3",
 "Streak": "W1",
 "Rating": 3.2
 },
@@ -707,11 +701,29 @@
 "Streak": "W1",
 "Rating": 3.1
 },
+"193": {
+"AP": null,
+"Record": "8-2",
+"Streak": "W1",
+"Rating": 3.0
+},
 "2110": {
 "AP": null,
 "Record": "9-4",
 "Streak": "W4",
 "Rating": 2.9
+},
+"231": {
+"AP": null,
+"Record": "11-2",
+"Streak": "W3",
+"Rating": 2.9
+},
+"2459": {
+"AP": null,
+"Record": "8-4",
+"Streak": "L1",
+"Rating": 2.8
 },
 "276": {
 "AP": null,
@@ -719,33 +731,15 @@
 "Streak": "W3",
 "Rating": 2.8
 },
-"300": {
-"AP": null,
-"Record": "7-3",
-"Streak": "W4",
-"Rating": 2.8
-},
-"231": {
-"AP": null,
-"Record": "11-2",
-"Streak": "W3",
-"Rating": 2.8
-},
 "295": {
 "AP": null,
 "Record": "8-4",
 "Streak": "L2",
-"Rating": 2.8
+"Rating": 2.7
 },
 "227": {
 "AP": null,
 "Record": "9-2",
-"Streak": "L1",
-"Rating": 2.7
-},
-"2459": {
-"AP": null,
-"Record": "8-4",
 "Streak": "L1",
 "Rating": 2.7
 },
@@ -761,41 +755,29 @@
 "Streak": "W1",
 "Rating": 2.6
 },
-"2439": {
-"AP": null,
-"Record": "6-5",
-"Streak": "L2",
-"Rating": 2.5
-},
 "264": {
 "AP": null,
 "Record": "7-5",
 "Streak": "L1",
-"Rating": 2.4
+"Rating": 2.5
 },
 "2230": {
 "AP": null,
 "Record": "11-2",
 "Streak": "W6",
-"Rating": 2.3
-},
-"36": {
-"AP": null,
-"Record": "8-4",
-"Streak": "W2",
-"Rating": 2.2
-},
-"2630": {
-"AP": null,
-"Record": "8-6",
-"Streak": "L2",
-"Rating": 2.1
+"Rating": 2.4
 },
 "48": {
 "AP": null,
 "Record": "8-4",
 "Streak": "W4",
-"Rating": 2.1
+"Rating": 2.4
+},
+"2439": {
+"AP": null,
+"Record": "6-5",
+"Streak": "L2",
+"Rating": 2.4
 },
 "2032": {
 "AP": null,
@@ -807,6 +789,24 @@
 "AP": null,
 "Record": "6-5",
 "Streak": "L2",
+"Rating": 2.1
+},
+"2619": {
+"AP": null,
+"Record": "10-3",
+"Streak": "W1",
+"Rating": 2.1
+},
+"2630": {
+"AP": null,
+"Record": "8-6",
+"Streak": "L2",
+"Rating": 2.0
+},
+"257": {
+"AP": null,
+"Record": "8-5",
+"Streak": "L1",
 "Rating": 2.0
 },
 "2239": {
@@ -815,21 +815,27 @@
 "Streak": "L1",
 "Rating": 1.9
 },
-"2335": {
+"36": {
 "AP": null,
-"Record": "8-4",
-"Streak": "W3",
+"Record": "8-5",
+"Streak": "L1",
+"Rating": 1.8
+},
+"2492": {
+"AP": null,
+"Record": "10-4",
+"Streak": "W4",
+"Rating": 1.7
+},
+"2729": {
+"AP": null,
+"Record": "8-5",
+"Streak": "W1",
 "Rating": 1.7
 },
 "2900": {
 "AP": null,
 "Record": "9-7",
-"Streak": "W3",
-"Rating": 1.6
-},
-"79": {
-"AP": null,
-"Record": "6-5",
 "Streak": "W3",
 "Rating": 1.6
 },
@@ -843,25 +849,13 @@
 "AP": null,
 "Record": "5-6",
 "Streak": "L1",
-"Rating": 1.5
+"Rating": 1.3
 },
-"2674": {
+"2335": {
 "AP": null,
-"Record": "7-4",
-"Streak": "W2",
-"Rating": 1.4
-},
-"279": {
-"AP": null,
-"Record": "8-5",
-"Streak": "L1",
-"Rating": 1.4
-},
-"2226": {
-"AP": null,
-"Record": "7-4",
-"Streak": "L1",
-"Rating": 1.2
+"Record": "8-4",
+"Streak": "W3",
+"Rating": 1.3
 },
 "2168": {
 "AP": null,
@@ -881,23 +875,17 @@
 "Streak": "W4",
 "Rating": 1.0
 },
-"2492": {
+"279": {
 "AP": null,
-"Record": "9-4",
-"Streak": "W3",
-"Rating": 1.0
-},
-"265": {
-"AP": null,
-"Record": "5-8",
+"Record": "9-5",
 "Streak": "W1",
 "Rating": 0.9
 },
-"2619": {
+"2309": {
 "AP": null,
-"Record": "9-3",
-"Streak": "L1",
-"Rating": 0.9
+"Record": "8-3",
+"Streak": "W7",
+"Rating": 0.8
 },
 "163": {
 "AP": null,
@@ -905,10 +893,22 @@
 "Streak": "L1",
 "Rating": 0.8
 },
-"2309": {
+"79": {
 "AP": null,
-"Record": "8-3",
-"Streak": "W7",
+"Record": "7-5",
+"Streak": "W4",
+"Rating": 0.8
+},
+"2674": {
+"AP": null,
+"Record": "8-4",
+"Streak": "W3",
+"Rating": 0.8
+},
+"265": {
+"AP": null,
+"Record": "5-8",
+"Streak": "W1",
 "Rating": 0.8
 },
 "104": {
@@ -921,41 +921,41 @@
 "AP": null,
 "Record": "8-4",
 "Streak": "L1",
-"Rating": 0.6
+"Rating": 0.5
 },
 "171": {
 "AP": null,
 "Record": "9-4",
 "Streak": "W2",
-"Rating": 0.6
-},
-"2502": {
-"AP": null,
-"Record": "9-4",
-"Streak": "W6",
 "Rating": 0.5
 },
-"2638": {
+"189": {
 "AP": null,
-"Record": "7-3",
-"Streak": "W1",
-"Rating": 0.5
-},
-"195": {
-"AP": null,
-"Record": "7-3",
-"Streak": "W3",
-"Rating": 0.4
-},
-"2729": {
-"AP": null,
-"Record": "7-5",
-"Streak": "L2",
+"Record": "5-5",
+"Streak": "L1",
 "Rating": 0.4
 },
 "249": {
 "AP": null,
 "Record": "8-4",
+"Streak": "W1",
+"Rating": 0.4
+},
+"2306": {
+"AP": null,
+"Record": "6-6",
+"Streak": "W3",
+"Rating": 0.4
+},
+"2097": {
+"AP": null,
+"Record": "6-7",
+"Streak": "W1",
+"Rating": 0.4
+},
+"2638": {
+"AP": null,
+"Record": "7-3",
 "Streak": "W1",
 "Rating": 0.4
 },
@@ -965,11 +965,23 @@
 "Streak": "W1",
 "Rating": 0.3
 },
-"82": {
+"2502": {
 "AP": null,
-"Record": "9-3",
-"Streak": "W5",
+"Record": "9-4",
+"Streak": "W6",
 "Rating": 0.3
+},
+"195": {
+"AP": null,
+"Record": "7-3",
+"Streak": "W3",
+"Rating": 0.3
+},
+"172": {
+"AP": null,
+"Record": "8-4",
+"Streak": "W2",
+"Rating": 0.2
 },
 "2634": {
 "AP": null,
@@ -977,83 +989,71 @@
 "Streak": "W4",
 "Rating": 0.2
 },
-"189": {
-"AP": null,
-"Record": "5-5",
-"Streak": "L1",
-"Rating": 0.2
-},
-"2306": {
-"AP": null,
-"Record": "5-6",
-"Streak": "W2",
-"Rating": 0.1
-},
-"172": {
-"AP": null,
-"Record": "8-4",
-"Streak": "W2",
-"Rating": 0.1
-},
 "338": {
 "AP": null,
 "Record": "8-3",
 "Streak": "W3",
-"Rating": 0.0
+"Rating": 0.1
 },
-"2097": {
+"2571": {
 "AP": null,
-"Record": "5-7",
+"Record": "10-4",
+"Streak": "W5",
+"Rating": 0.1
+},
+"82": {
+"AP": null,
+"Record": "9-4",
 "Streak": "L1",
 "Rating": -0.1
+},
+"2057": {
+"AP": null,
+"Record": "9-4",
+"Streak": "W4",
+"Rating": -0.2
 },
 "2348": {
 "AP": null,
 "Record": "9-4",
 "Streak": "W4",
+"Rating": -0.2
+},
+"2226": {
+"AP": null,
+"Record": "7-5",
+"Streak": "L2",
 "Rating": -0.3
 },
-"232": {
+"23": {
 "AP": null,
 "Record": "7-5",
 "Streak": "L1",
-"Rating": -0.3
-},
-"2571": {
-"AP": null,
-"Record": "9-4",
-"Streak": "W4",
 "Rating": -0.4
-},
-"2057": {
-"AP": null,
-"Record": "8-4",
-"Streak": "W3",
-"Rating": -0.4
-},
-"236": {
-"AP": null,
-"Record": "8-4",
-"Streak": "W3",
-"Rating": -0.5
 },
 "113": {
 "AP": null,
 "Record": "5-5",
 "Streak": "L1",
-"Rating": -0.7
+"Rating": -0.6
+},
+"232": {
+"AP": null,
+"Record": "8-5",
+"Streak": "W1",
+"Rating": -0.6
 },
 "2934": {
 "AP": null,
 "Record": "6-4",
 "Streak": "W1",
-"Rating": -0.7
+"Rating": -0.6
 },
-"23": {
+"236": {
 "AP": null,
-"Record": "7-4",
-"Streak": "W2",
-"Rating": -0.7
+"Record": "8-4",
+"Streak": "W3",
+"Rating": -0.6
 },
 "357": {
 "AP": null,
@@ -1061,39 +1061,51 @@
 "Streak": "L1",
 "Rating": -0.8
 },
-"2181": {
-"AP": null,
-"Record": "7-5",
-"Streak": "W2",
-"Rating": -0.9
-},
 "62": {
 "AP": null,
 "Record": "7-3",
 "Streak": "W3",
 "Rating": -0.9
 },
+"2181": {
+"AP": null,
+"Record": "7-6",
+"Streak": "L1",
+"Rating": -1.0
+},
+"2247": {
+"AP": null,
+"Record": "5-9",
+"Streak": "L2",
+"Rating": -1.0
+},
 "2393": {
 "AP": null,
 "Record": "8-5",
 "Streak": "W1",
-"Rating": -1.0
+"Rating": -1.1
 },
 "59": {
 "AP": null,
 "Record": "7-5",
 "Streak": "L1",
-"Rating": -1.0
+"Rating": -1.1
 },
 "2349": {
 "AP": null,
 "Record": "8-6",
 "Streak": "W1",
-"Rating": -1.1
+"Rating": -1.2
 },
 "44": {
 "AP": null,
 "Record": "7-6",
+"Streak": "W1",
+"Rating": -1.2
+},
+"2193": {
+"AP": null,
+"Record": "8-5",
 "Streak": "W1",
 "Rating": -1.2
 },
@@ -1103,47 +1115,29 @@
 "Streak": "W2",
 "Rating": -1.3
 },
-"2193": {
-"AP": null,
-"Record": "8-5",
-"Streak": "W1",
-"Rating": -1.3
-},
-"2229": {
-"AP": null,
-"Record": "7-4",
-"Streak": "W1",
-"Rating": -1.3
-},
-"218": {
-"AP": null,
-"Record": "6-6",
-"Streak": "W3",
-"Rating": -1.3
-},
 "526": {
 "AP": null,
 "Record": "5-7",
 "Streak": "W1",
 "Rating": -1.4
 },
-"2649": {
+"218": {
 "AP": null,
 "Record": "6-6",
-"Streak": "W1",
-"Rating": -1.5
+"Streak": "W3",
+"Rating": -1.4
 },
-"2210": {
+"2463": {
 "AP": null,
-"Record": "6-6",
+"Record": "5-5",
 "Streak": "W1",
-"Rating": -1.5
+"Rating": -1.4
 },
-"2084": {
+"2229": {
 "AP": null,
-"Record": "5-6",
-"Streak": "L1",
-"Rating": -1.5
+"Record": "7-4",
+"Streak": "W1",
+"Rating": -1.4
 },
 "2627": {
 "AP": null,
@@ -1151,10 +1145,10 @@
 "Streak": "W2",
 "Rating": -1.5
 },
-"2463": {
+"2142": {
 "AP": null,
-"Record": "5-5",
-"Streak": "W1",
+"Record": "6-6",
+"Streak": "L2",
 "Rating": -1.5
 },
 "2199": {
@@ -1163,35 +1157,35 @@
 "Streak": "W1",
 "Rating": -1.6
 },
-"2142": {
-"AP": null,
-"Record": "6-6",
-"Streak": "L2",
-"Rating": -1.6
-},
-"2464": {
-"AP": null,
-"Record": "5-7",
-"Streak": "L1",
-"Rating": -1.7
-},
-"2247": {
-"AP": null,
-"Record": "5-8",
-"Streak": "L1",
-"Rating": -1.7
-},
 "77": {
 "AP": null,
 "Record": "6-6",
 "Streak": "W1",
-"Rating": -1.7
+"Rating": -1.6
 },
-"2065": {
+"2210": {
 "AP": null,
-"Record": "1-10",
-"Streak": "L6",
-"Rating": -1.8
+"Record": "6-6",
+"Streak": "W1",
+"Rating": -1.6
+},
+"2084": {
+"AP": null,
+"Record": "5-6",
+"Streak": "L1",
+"Rating": -1.6
+},
+"2649": {
+"AP": null,
+"Record": "6-6",
+"Streak": "W1",
+"Rating": -1.6
+},
+"2172": {
+"AP": null,
+"Record": "5-9",
+"Streak": "W1",
+"Rating": -1.9
 },
 "278": {
 "AP": null,
@@ -1199,39 +1193,57 @@
 "Streak": "L1",
 "Rating": -1.9
 },
-"339": {
+"2464": {
 "AP": null,
-"Record": "7-5",
+"Record": "5-7",
 "Streak": "L1",
+"Rating": -1.9
+},
+"161": {
+"AP": null,
+"Record": "8-4",
+"Streak": "W1",
 "Rating": -2.0
 },
-"2515": {
+"2065": {
 "AP": null,
-"Record": "6-7",
-"Streak": "W1",
+"Record": "1-10",
+"Streak": "L6",
 "Rating": -2.0
 },
 "2535": {
 "AP": null,
 "Record": "7-4",
 "Streak": "W1",
-"Rating": -2.0
+"Rating": -2.1
+},
+"339": {
+"AP": null,
+"Record": "7-5",
+"Streak": "L1",
+"Rating": -2.1
+},
+"2515": {
+"AP": null,
+"Record": "6-7",
+"Streak": "W1",
+"Rating": -2.1
 },
 "3084": {
 "AP": null,
 "Record": "6-5",
 "Streak": "L2",
-"Rating": -2.1
+"Rating": -2.2
 },
-"2172": {
+"2351": {
 "AP": null,
-"Record": "5-9",
-"Streak": "W1",
-"Rating": -2.1
+"Record": "6-7",
+"Streak": "L2",
+"Rating": -2.3
 },
-"2466": {
+"47": {
 "AP": null,
-"Record": "5-6",
+"Record": "7-6",
 "Streak": "W1",
 "Rating": -2.3
 },
@@ -1239,13 +1251,7 @@
 "AP": null,
 "Record": "6-5",
 "Streak": "L1",
-"Rating": -2.4
-},
-"47": {
-"AP": null,
-"Record": "7-6",
-"Streak": "W1",
-"Rating": -2.4
+"Rating": -2.3
 },
 "292": {
 "AP": null,
@@ -1253,10 +1259,10 @@
 "Streak": "L2",
 "Rating": -2.4
 },
-"2351": {
+"2466": {
 "AP": null,
-"Record": "6-7",
-"Streak": "L2",
+"Record": "5-6",
+"Streak": "W1",
 "Rating": -2.4
 },
 "111": {
@@ -1265,47 +1271,29 @@
 "Streak": "W1",
 "Rating": -2.4
 },
-"166": {
-"AP": null,
-"Record": "4-8",
-"Streak": "W2",
-"Rating": -2.4
-},
-"149": {
-"AP": null,
-"Record": "5-6",
-"Streak": "W1",
-"Rating": -2.5
-},
-"70": {
-"AP": null,
-"Record": "5-7",
-"Streak": "L1",
-"Rating": -2.5
-},
-"161": {
-"AP": null,
-"Record": "7-4",
-"Streak": "L1",
-"Rating": -2.5
-},
-"302": {
-"AP": null,
-"Record": "8-4",
-"Streak": "W3",
-"Rating": -2.5
-},
-"2655": {
-"AP": null,
-"Record": "6-6",
-"Streak": "W2",
-"Rating": -2.6
-},
 "43": {
 "AP": null,
 "Record": "7-6",
 "Streak": "L1",
-"Rating": -2.6
+"Rating": -2.5
+},
+"70": {
+"AP": null,
+"Record": "6-7",
+"Streak": "W1",
+"Rating": -2.5
+},
+"166": {
+"AP": null,
+"Record": "4-8",
+"Streak": "W2",
+"Rating": -2.5
+},
+"2655": {
+"AP": null,
+"Record": "7-6",
+"Streak": "W3",
+"Rating": -2.7
 },
 "2739": {
 "AP": null,
@@ -1319,29 +1307,41 @@
 "Streak": "L1",
 "Rating": -2.7
 },
-"2382": {
+"302": {
 "AP": null,
-"Record": "6-7",
-"Streak": "L2",
-"Rating": -2.9
-},
-"250": {
-"AP": null,
-"Record": "7-5",
-"Streak": "W1",
-"Rating": -2.9
-},
-"140": {
-"AP": null,
-"Record": "7-7",
-"Streak": "L1",
-"Rating": -3.0
+"Record": "8-4",
+"Streak": "W3",
+"Rating": -2.7
 },
 "2717": {
 "AP": null,
 "Record": "6-6",
 "Streak": "L1",
 "Rating": -3.0
+},
+"250": {
+"AP": null,
+"Record": "7-5",
+"Streak": "W1",
+"Rating": -3.0
+},
+"149": {
+"AP": null,
+"Record": "5-7",
+"Streak": "L1",
+"Rating": -3.1
+},
+"2382": {
+"AP": null,
+"Record": "6-7",
+"Streak": "L2",
+"Rating": -3.1
+},
+"140": {
+"AP": null,
+"Record": "7-7",
+"Streak": "L1",
+"Rating": -3.1
 },
 "254": {
 "AP": null,
@@ -1355,10 +1355,22 @@
 "Streak": "L2",
 "Rating": -3.3
 },
-"159": {
+"2754": {
 "AP": null,
-"Record": "6-6",
-"Streak": "L1",
+"Record": "7-6",
+"Streak": "W1",
+"Rating": -3.4
+},
+"314": {
+"AP": null,
+"Record": "6-8",
+"Streak": "L2",
+"Rating": -3.5
+},
+"322": {
+"AP": null,
+"Record": "5-7",
+"Streak": "L2",
 "Rating": -3.5
 },
 "2182": {
@@ -1367,22 +1379,22 @@
 "Streak": "L1",
 "Rating": -3.5
 },
-"2754": {
+"159": {
 "AP": null,
 "Record": "6-6",
-"Streak": "L2",
+"Streak": "L1",
 "Rating": -3.5
-},
-"322": {
-"AP": null,
-"Record": "5-7",
-"Streak": "L2",
-"Rating": -3.7
 },
 "155": {
 "AP": null,
 "Record": "8-6",
 "Streak": "W1",
+"Rating": -3.6
+},
+"2275": {
+"AP": null,
+"Record": "4-8",
+"Streak": "L1",
 "Rating": -3.7
 },
 "2771": {
@@ -1393,44 +1405,20 @@
 },
 "2127": {
 "AP": null,
-"Record": "6-7",
-"Streak": "L1",
+"Record": "7-7",
+"Streak": "W1",
 "Rating": -3.8
 },
 "160": {
 "AP": null,
 "Record": "6-7",
 "Streak": "L3",
-"Rating": -3.9
+"Rating": -4.0
 },
-"2275": {
-"AP": null,
-"Record": "4-8",
-"Streak": "L1",
-"Rating": -3.9
-},
-"2837": {
-"AP": null,
-"Record": "4-7",
-"Streak": "L4",
-"Rating": -4.1
-},
-"55": {
+"6": {
 "AP": null,
 "Record": "7-6",
-"Streak": "W2",
-"Rating": -4.1
-},
-"314": {
-"AP": null,
-"Record": "6-7",
 "Streak": "L1",
-"Rating": -4.1
-},
-"331": {
-"AP": null,
-"Record": "5-8",
-"Streak": "W3",
 "Rating": -4.1
 },
 "5": {
@@ -1439,76 +1427,124 @@
 "Streak": "L3",
 "Rating": -4.1
 },
-"6": {
+"331": {
+"AP": null,
+"Record": "5-8",
+"Streak": "W3",
+"Rating": -4.1
+},
+"55": {
 "AP": null,
 "Record": "7-6",
-"Streak": "L1",
-"Rating": -4.2
+"Streak": "W2",
+"Rating": -4.1
+},
+"2837": {
+"AP": null,
+"Record": "4-7",
+"Streak": "L4",
+"Rating": -4.1
 },
 "2448": {
 "AP": null,
 "Record": "7-5",
 "Streak": "L3",
-"Rating": -4.2
+"Rating": -4.3
 },
-"299": {
+"2325": {
 "AP": null,
-"Record": "4-7",
-"Streak": "L2",
+"Record": "8-5",
+"Streak": "W1",
 "Rating": -4.3
 },
 "2454": {
 "AP": null,
 "Record": "8-5",
 "Streak": "W3",
-"Rating": -4.3
-},
-"2501": {
-"AP": null,
-"Record": "6-7",
-"Streak": "L2",
 "Rating": -4.4
-},
-"27": {
-"AP": null,
-"Record": "4-6",
-"Streak": "L3",
-"Rating": -4.4
-},
-"13": {
-"AP": null,
-"Record": "3-7",
-"Streak": "L4",
-"Rating": -4.4
-},
-"2325": {
-"AP": null,
-"Record": "7-5",
-"Streak": "L1",
-"Rating": -4.4
-},
-"2678": {
-"AP": null,
-"Record": "8-5",
-"Streak": "W2",
-"Rating": -4.5
-},
-"2217": {
-"AP": null,
-"Record": "8-4",
-"Streak": "W1",
-"Rating": -4.5
 },
 "85": {
 "AP": null,
 "Record": "7-6",
 "Streak": "W1",
-"Rating": -4.7
+"Rating": -4.4
+},
+"299": {
+"AP": null,
+"Record": "4-7",
+"Streak": "L2",
+"Rating": -4.4
+},
+"2217": {
+"AP": null,
+"Record": "8-4",
+"Streak": "W1",
+"Rating": -4.4
+},
+"3101": {
+"AP": null,
+"Record": "7-6",
+"Streak": "W5",
+"Rating": -4.5
+},
+"13": {
+"AP": null,
+"Record": "3-7",
+"Streak": "L4",
+"Rating": -4.5
+},
+"2066": {
+"AP": null,
+"Record": "8-5",
+"Streak": "W1",
+"Rating": -4.5
+},
+"2501": {
+"AP": null,
+"Record": "6-7",
+"Streak": "L2",
+"Rating": -4.5
+},
+"2005": {
+"AP": null,
+"Record": "7-5",
+"Streak": "W1",
+"Rating": -4.6
+},
+"2678": {
+"AP": null,
+"Record": "8-5",
+"Streak": "W2",
+"Rating": -4.6
+},
+"2460": {
+"AP": null,
+"Record": "5-8",
+"Streak": "L2",
+"Rating": -4.6
+},
+"2565": {
+"AP": null,
+"Record": "7-7",
+"Streak": "L1",
+"Rating": -4.6
 },
 "2643": {
 "AP": null,
 "Record": "6-6",
 "Streak": "W1",
+"Rating": -4.8
+},
+"261": {
+"AP": null,
+"Record": "4-10",
+"Streak": "L1",
+"Rating": -4.8
+},
+"2000": {
+"AP": null,
+"Record": "7-5",
+"Streak": "L1",
 "Rating": -4.8
 },
 "324": {
@@ -1517,46 +1553,34 @@
 "Streak": "W4",
 "Rating": -4.9
 },
-"261": {
-"AP": null,
-"Record": "4-10",
-"Streak": "L1",
-"Rating": -4.9
-},
 "2506": {
 "AP": null,
 "Record": "5-7",
 "Streak": "W2",
 "Rating": -5.0
 },
-"2031": {
-"AP": null,
-"Record": "5-7",
-"Streak": "W1",
-"Rating": -5.0
-},
-"2565": {
-"AP": null,
-"Record": "7-6",
-"Streak": "W3",
-"Rating": -5.1
-},
 "2430": {
 "AP": null,
 "Record": "4-8",
 "Streak": "L6",
+"Rating": -5.0
+},
+"108": {
+"AP": null,
+"Record": "3-8",
+"Streak": "L4",
 "Rating": -5.1
 },
-"2000": {
+"2815": {
 "AP": null,
-"Record": "7-5",
-"Streak": "L1",
+"Record": "6-7",
+"Streak": "W3",
 "Rating": -5.1
 },
-"3101": {
+"27": {
 "AP": null,
-"Record": "6-6",
-"Streak": "W4",
+"Record": "4-7",
+"Streak": "L4",
 "Rating": -5.1
 },
 "233": {
@@ -1565,29 +1589,17 @@
 "Streak": "L1",
 "Rating": -5.1
 },
-"108": {
+"2031": {
 "AP": null,
-"Record": "3-8",
-"Streak": "L4",
-"Rating": -5.1
-},
-"2066": {
-"AP": null,
-"Record": "7-5",
-"Streak": "L1",
-"Rating": -5.2
-},
-"2815": {
-"AP": null,
-"Record": "6-7",
-"Streak": "W3",
-"Rating": -5.2
-},
-"2460": {
-"AP": null,
-"Record": "5-7",
+"Record": "5-8",
 "Streak": "L1",
 "Rating": -5.3
+},
+"294": {
+"AP": null,
+"Record": "4-9",
+"Streak": "L1",
+"Rating": -5.4
 },
 "2437": {
 "AP": null,
@@ -1595,23 +1607,11 @@
 "Streak": "L2",
 "Rating": -5.4
 },
-"294": {
+"2046": {
 "AP": null,
-"Record": "4-9",
+"Record": "4-7",
 "Streak": "L1",
 "Rating": -5.5
-},
-"2198": {
-"AP": null,
-"Record": "6-6",
-"Streak": "W1",
-"Rating": -5.6
-},
-"2427": {
-"AP": null,
-"Record": "5-8",
-"Streak": "L2",
-"Rating": -5.6
 },
 "2747": {
 "AP": null,
@@ -1619,22 +1619,16 @@
 "Streak": "W1",
 "Rating": -5.7
 },
-"2046": {
+"2427": {
 "AP": null,
-"Record": "4-7",
-"Streak": "L1",
-"Rating": -5.8
-},
-"151": {
-"AP": null,
-"Record": "5-7",
+"Record": "5-8",
 "Streak": "L2",
-"Rating": -5.8
+"Rating": -5.7
 },
-"2572": {
+"2329": {
 "AP": null,
-"Record": "6-7",
-"Streak": "W1",
+"Record": "6-5",
+"Streak": "W2",
 "Rating": -5.8
 },
 "2755": {
@@ -1649,17 +1643,17 @@
 "Streak": "L1",
 "Rating": -5.9
 },
+"2572": {
+"AP": null,
+"Record": "6-7",
+"Streak": "W1",
+"Rating": -5.9
+},
 "2737": {
 "AP": null,
 "Record": "3-11",
 "Streak": "L3",
 "Rating": -5.9
-},
-"290": {
-"AP": null,
-"Record": "5-9",
-"Streak": "L2",
-"Rating": -6.0
 },
 "2010": {
 "AP": null,
@@ -1667,22 +1661,16 @@
 "Streak": "W1",
 "Rating": -6.0
 },
-"2329": {
-"AP": null,
-"Record": "6-5",
-"Streak": "W2",
-"Rating": -6.0
-},
-"2453": {
-"AP": null,
-"Record": "6-6",
-"Streak": "L1",
-"Rating": -6.1
-},
 "2803": {
 "AP": null,
 "Record": "5-8",
 "Streak": "L3",
+"Rating": -6.0
+},
+"2405": {
+"AP": null,
+"Record": "1-11",
+"Streak": "L9",
 "Rating": -6.1
 },
 "282": {
@@ -1691,10 +1679,34 @@
 "Streak": "L3",
 "Rating": -6.1
 },
-"2405": {
+"290": {
 "AP": null,
-"Record": "1-11",
-"Streak": "L9",
+"Record": "5-9",
+"Streak": "L2",
+"Rating": -6.1
+},
+"2198": {
+"AP": null,
+"Record": "6-7",
+"Streak": "L1",
+"Rating": -6.1
+},
+"2453": {
+"AP": null,
+"Record": "6-6",
+"Streak": "L1",
+"Rating": -6.1
+},
+"225": {
+"AP": null,
+"Record": "5-8",
+"Streak": "W1",
+"Rating": -6.2
+},
+"2636": {
+"AP": null,
+"Record": "5-7",
+"Streak": "W1",
 "Rating": -6.2
 },
 "270": {
@@ -1707,19 +1719,13 @@
 "AP": null,
 "Record": "6-6",
 "Streak": "W3",
-"Rating": -6.3
+"Rating": -6.4
 },
 "2117": {
 "AP": null,
 "Record": "4-7",
 "Streak": "L7",
-"Rating": -6.3
-},
-"225": {
-"AP": null,
-"Record": "5-8",
-"Streak": "W1",
-"Rating": -6.3
+"Rating": -6.4
 },
 "288": {
 "AP": null,
@@ -1727,29 +1733,35 @@
 "Streak": "L2",
 "Rating": -6.4
 },
-"2005": {
+"304": {
 "AP": null,
-"Record": "6-5",
+"Record": "4-8",
 "Streak": "L1",
+"Rating": -6.5
+},
+"151": {
+"AP": null,
+"Record": "5-8",
+"Streak": "L3",
 "Rating": -6.5
 },
 "2130": {
 "AP": null,
 "Record": "4-9",
 "Streak": "L1",
-"Rating": -6.5
+"Rating": -6.6
 },
-"2636": {
+"2504": {
 "AP": null,
-"Record": "5-7",
+"Record": "4-8",
 "Streak": "W1",
-"Rating": -6.5
+"Rating": -6.7
 },
 "2449": {
 "AP": null,
 "Record": "4-11",
 "Streak": "L2",
-"Rating": -6.6
+"Rating": -6.7
 },
 "309": {
 "AP": null,
@@ -1757,28 +1769,16 @@
 "Streak": "L2",
 "Rating": -6.7
 },
-"304": {
+"2368": {
 "AP": null,
-"Record": "4-8",
-"Streak": "L1",
-"Rating": -6.8
+"Record": "4-6",
+"Streak": "W1",
+"Rating": -6.7
 },
 "2363": {
 "AP": null,
 "Record": "6-7",
 "Streak": "W3",
-"Rating": -6.8
-},
-"2368": {
-"AP": null,
-"Record": "4-6",
-"Streak": "W1",
-"Rating": -6.8
-},
-"2504": {
-"AP": null,
-"Record": "4-8",
-"Streak": "W1",
 "Rating": -6.8
 },
 "2545": {
@@ -1787,9 +1787,15 @@
 "Streak": "L2",
 "Rating": -6.8
 },
-"94": {
+"2458": {
 "AP": null,
-"Record": "7-6",
+"Record": "6-7",
+"Streak": "L2",
+"Rating": -7.0
+},
+"28": {
+"AP": null,
+"Record": "5-6",
 "Streak": "L1",
 "Rating": -7.1
 },
@@ -1799,21 +1805,33 @@
 "Streak": "L2",
 "Rating": -7.1
 },
-"325": {
-"AP": null,
-"Record": "6-6",
-"Streak": "L1",
-"Rating": -7.1
-},
 "2514": {
 "AP": null,
 "Record": "4-7",
 "Streak": "W1",
-"Rating": -7.2
+"Rating": -7.1
 },
-"28": {
+"94": {
 "AP": null,
-"Record": "5-6",
+"Record": "7-6",
+"Streak": "L1",
+"Rating": -7.1
+},
+"2582": {
+"AP": null,
+"Record": "2-10",
+"Streak": "L3",
+"Rating": -7.1
+},
+"88": {
+"AP": null,
+"Record": "4-9",
+"Streak": "L1",
+"Rating": -7.3
+},
+"325": {
+"AP": null,
+"Record": "6-6",
 "Streak": "L1",
 "Rating": -7.3
 },
@@ -1821,66 +1839,54 @@
 "AP": null,
 "Record": "4-8",
 "Streak": "L4",
-"Rating": -7.3
-},
-"2458": {
-"AP": null,
-"Record": "6-6",
-"Streak": "L1",
 "Rating": -7.4
-},
-"2169": {
-"AP": null,
-"Record": "5-8",
-"Streak": "L1",
-"Rating": -7.4
-},
-"88": {
-"AP": null,
-"Record": "4-8",
-"Streak": "W2",
-"Rating": -7.5
-},
-"2856": {
-"AP": null,
-"Record": "5-6",
-"Streak": "L1",
-"Rating": -7.5
-},
-"2569": {
-"AP": null,
-"Record": "4-8",
-"Streak": "L2",
-"Rating": -7.6
 },
 "2473": {
 "AP": null,
 "Record": "1-12",
 "Streak": "L7",
+"Rating": -7.5
+},
+"2169": {
+"AP": null,
+"Record": "5-8",
+"Streak": "L1",
 "Rating": -7.6
 },
-"2582": {
+"2856": {
 "AP": null,
-"Record": "2-9",
-"Streak": "L2",
-"Rating": -7.7
-},
-"112358": {
-"AP": null,
-"Record": "2-11",
+"Record": "5-6",
 "Streak": "L1",
-"Rating": -7.7
+"Rating": -7.6
 },
 "2115": {
 "AP": null,
 "Record": "6-6",
 "Streak": "L2",
-"Rating": -7.7
+"Rating": -7.8
+},
+"112358": {
+"AP": null,
+"Record": "2-11",
+"Streak": "L1",
+"Rating": -7.8
+},
+"2330": {
+"AP": null,
+"Record": "5-9",
+"Streak": "W1",
+"Rating": -7.8
 },
 "56": {
 "AP": null,
 "Record": "3-9",
 "Streak": "L3",
+"Rating": -7.9
+},
+"2443": {
+"AP": null,
+"Record": "3-8",
+"Streak": "L6",
 "Rating": -7.9
 },
 "2413": {
@@ -1889,22 +1895,16 @@
 "Streak": "L1",
 "Rating": -7.9
 },
-"2612": {
-"AP": null,
-"Record": "2-8",
-"Streak": "L1",
-"Rating": -8.0
-},
-"2697": {
+"2569": {
 "AP": null,
 "Record": "4-9",
-"Streak": "L2",
-"Rating": -8.0
+"Streak": "L3",
+"Rating": -7.9
 },
-"2443": {
+"349": {
 "AP": null,
-"Record": "3-8",
-"Streak": "L6",
+"Record": "6-7",
+"Streak": "L1",
 "Rating": -8.1
 },
 "16": {
@@ -1913,35 +1913,29 @@
 "Streak": "L1",
 "Rating": -8.2
 },
-"2385": {
+"2697": {
 "AP": null,
-"Record": "7-8",
-"Streak": "L1",
+"Record": "4-9",
+"Streak": "L2",
 "Rating": -8.2
 },
 "2870": {
 "AP": null,
 "Record": "6-6",
 "Streak": "L4",
-"Rating": -8.2
+"Rating": -8.3
 },
-"349": {
+"2385": {
 "AP": null,
-"Record": "6-7",
+"Record": "7-8",
 "Streak": "L1",
-"Rating": -8.2
-},
-"71": {
-"AP": null,
-"Record": "4-7",
-"Streak": "L2",
 "Rating": -8.3
 },
-"2011": {
+"2623": {
 "AP": null,
-"Record": "4-8",
-"Streak": "W1",
-"Rating": -8.3
+"Record": "5-6",
+"Streak": "L6",
+"Rating": -8.5
 },
 "2378": {
 "AP": null,
@@ -1949,28 +1943,22 @@
 "Streak": "L2",
 "Rating": -8.6
 },
+"71": {
+"AP": null,
+"Record": "4-8",
+"Streak": "L3",
+"Rating": -8.7
+},
 "2296": {
 "AP": null,
 "Record": "2-9",
 "Streak": "L6",
 "Rating": -8.7
 },
-"2330": {
+"2083": {
 "AP": null,
 "Record": "4-9",
-"Streak": "L4",
-"Rating": -8.7
-},
-"2441": {
-"AP": null,
-"Record": "6-6",
-"Streak": "L1",
-"Rating": -8.8
-},
-"2916": {
-"AP": null,
-"Record": "1-11",
-"Streak": "L6",
+"Streak": "W3",
 "Rating": -8.8
 },
 "2197": {
@@ -1979,17 +1967,11 @@
 "Streak": "W1",
 "Rating": -8.8
 },
-"2083": {
+"2916": {
 "AP": null,
-"Record": "3-9",
-"Streak": "W2",
-"Rating": -8.8
-},
-"2261": {
-"AP": null,
-"Record": "3-9",
-"Streak": "W2",
-"Rating": -9.0
+"Record": "1-11",
+"Streak": "L6",
+"Rating": -8.9
 },
 "2710": {
 "AP": null,
@@ -1997,10 +1979,28 @@
 "Streak": "L2",
 "Rating": -9.0
 },
-"2692": {
+"2261": {
+"AP": null,
+"Record": "3-9",
+"Streak": "W2",
+"Rating": -9.0
+},
+"2612": {
+"AP": null,
+"Record": "2-9",
+"Streak": "L2",
+"Rating": -9.0
+},
+"2698": {
 "AP": null,
 "Record": "4-8",
-"Streak": "L1",
+"Streak": "L2",
+"Rating": -9.1
+},
+"311": {
+"AP": null,
+"Record": "5-9",
+"Streak": "L3",
 "Rating": -9.1
 },
 "2523": {
@@ -2009,59 +2009,47 @@
 "Streak": "W1",
 "Rating": -9.1
 },
-"311": {
+"2692": {
 "AP": null,
-"Record": "5-9",
-"Streak": "L3",
-"Rating": -9.2
-},
-"2698": {
-"AP": null,
-"Record": "4-8",
+"Record": "4-9",
 "Streak": "L2",
 "Rating": -9.2
-},
-"2623": {
-"AP": null,
-"Record": "5-5",
-"Streak": "L5",
-"Rating": -9.2
-},
-"2546": {
-"AP": null,
-"Record": "5-8",
-"Streak": "W1",
-"Rating": -9.3
-},
-"315": {
-"AP": null,
-"Record": "5-6",
-"Streak": "W4",
-"Rating": -9.4
-},
-"2400": {
-"AP": null,
-"Record": "0-10",
-"Streak": "L10",
-"Rating": -9.5
 },
 "2640": {
 "AP": null,
 "Record": "1-10",
 "Streak": "L8",
-"Rating": -9.5
+"Rating": -9.3
 },
 "2433": {
 "AP": null,
 "Record": "3-11",
 "Streak": "W1",
+"Rating": -9.3
+},
+"2400": {
+"AP": null,
+"Record": "0-11",
+"Streak": "L11",
+"Rating": -9.4
+},
+"2546": {
+"AP": null,
+"Record": "5-8",
+"Streak": "W1",
+"Rating": -9.4
+},
+"2426": {
+"AP": null,
+"Record": "7-6",
+"Streak": "W1",
 "Rating": -9.5
 },
 "2241": {
 "AP": null,
-"Record": "3-9",
-"Streak": "L3",
-"Rating": -9.6
+"Record": "4-9",
+"Streak": "W1",
+"Rating": -9.5
 },
 "2908": {
 "AP": null,
@@ -2069,41 +2057,53 @@
 "Streak": "L2",
 "Rating": -9.6
 },
-"2426": {
-"AP": null,
-"Record": "7-6",
-"Streak": "W1",
-"Rating": -9.6
-},
 "2681": {
 "AP": null,
 "Record": "3-9",
 "Streak": "L1",
-"Rating": -9.6
+"Rating": -9.8
+},
+"315": {
+"AP": null,
+"Record": "5-7",
+"Streak": "L1",
+"Rating": -10.0
 },
 "253": {
 "AP": null,
 "Record": "3-10",
 "Streak": "L10",
-"Rating": -9.9
+"Rating": -10.0
+},
+"2441": {
+"AP": null,
+"Record": "6-7",
+"Streak": "L2",
+"Rating": -10.1
 },
 "2428": {
 "AP": null,
 "Record": "3-11",
 "Streak": "L5",
-"Rating": -9.9
+"Rating": -10.2
+},
+"2011": {
+"AP": null,
+"Record": "4-9",
+"Streak": "L1",
+"Rating": -10.2
 },
 "2352": {
 "AP": null,
-"Record": "4-7",
-"Streak": "W1",
-"Rating": -10.1
+"Record": "4-8",
+"Streak": "L1",
+"Rating": -10.5
 },
 "2154": {
 "AP": null,
 "Record": "3-11",
 "Streak": "L2",
-"Rating": -10.6
+"Rating": -10.7
 },
 "2447": {
 "AP": null,
@@ -2111,29 +2111,29 @@
 "Streak": "L8",
 "Rating": -10.8
 },
+"2450": {
+"AP": null,
+"Record": "5-11",
+"Streak": "W1",
+"Rating": -11.0
+},
 "116": {
 "AP": null,
 "Record": "3-9",
 "Streak": "L3",
-"Rating": -11.1
-},
-"2450": {
-"AP": null,
-"Record": "4-11",
-"Streak": "L2",
 "Rating": -11.2
 },
 "2520": {
 "AP": null,
 "Record": "3-10",
 "Streak": "L2",
-"Rating": -11.2
+"Rating": -11.3
 },
 "2885": {
 "AP": null,
 "Record": "3-11",
 "Streak": "L1",
-"Rating": -11.3
+"Rating": -11.4
 },
 "2174": {
 "AP": null,
@@ -2157,13 +2157,13 @@
 "AP": null,
 "Record": "0-12",
 "Streak": "L12",
-"Rating": -12.5
+"Rating": -12.7
 },
 "2415": {
 "AP": null,
 "Record": "4-8",
 "Streak": "L7",
-"Rating": -14.2
+"Rating": -14.4
 },
 "2099": {
 "AP": null,
@@ -2175,18 +2175,18 @@
 "AP": null,
 "Record": "2-13",
 "Streak": "L8",
-"Rating": -14.6
+"Rating": -14.7
 },
 "2029": {
 "AP": null,
-"Record": "1-12",
-"Streak": "W1",
-"Rating": -15.6
+"Record": "2-12",
+"Streak": "W2",
+"Rating": -15.7
 },
 "50": {
 "AP": null,
 "Record": "0-12",
 "Streak": "L12",
-"Rating": -18.5
+"Rating": -18.4
 }
 }
