@@ -12,3 +12,18 @@ date,game_id,team,signal,premium_gap,untested,tier
 2026-12-18,401922035,Pepperdine,Cold,,False,
 2026-12-18,401922514,Bradley,Cold,,False,
 2026-12-18,401928401,Arkansas-Pine Bluff,Cold,,False,
+2026-12-19,401909793,Ohio State,Cold,,False,
+2026-12-19,401911955,Louisiana,Premium gap,7.2,False,1 unit
+2026-12-19,401917581,Loyola Marymount,Premium gap,6.0,False,1/2 unit
+2026-12-19,401917957,Austin Peay,Premium gap,8.1,False,1/2 unit
+2026-12-19,401918081,Clemson,Cold,,False,
+2026-12-19,401918954,Louisville,Premium gap,7.9,True,
+2026-12-19,401920714,Southeast Missouri State,Cold,,False,
+2026-12-19,401920803,Wisconsin,Both,7.9,False,1 unit
+2026-12-19,401921247,Navy,Cold,,False,
+2026-12-19,401921761,Utah,Both,10.8,False,1 unit
+2026-12-19,401923320,UAlbany,Cold,,False,
+2026-12-19,401924748,Yale,Cold,,False,
+2026-12-19,401924995,Nicholls,Cold,,False,
+2026-12-19,401925843,Hampton,Cold,,False,
+2026-12-19,401925861,Temple,Premium gap,6.5,False,1 unit
