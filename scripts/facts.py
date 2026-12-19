@@ -263,17 +263,31 @@ def main(run_date: date):
     # ------------------------------------------------------------ lean log: state/leans.csv (public; no odds stored)
     # Every team in the email's lean table, so the next morning's email can show how they did.
     LP = REPO / "state/leans.csv"
-    cols = ["date", "game_id", "team", "signal", "premium_gap", "untested"]
-    hist = pd.read_csv(LP, dtype={"date": str}) if LP.exists() else pd.DataFrame(columns=cols)
-    new = []
+    cols = ["date", "game_id", "team", "signal", "premium_gap", "untested", "tier"]
+    hist = pd.read_csv(LP, dtype={"date": str, "tier": str}, keep_default_na=False) if LP.exists() else pd.DataFrame(columns=cols)
+    if "tier" not in hist:
+        hist["tier"] = ""
+    new, bet_list = [], []
     for G in tonight:
         for tm, kinds in G["signals_by_team"].items():
             dk = G["dk_line_home"]
             tl = None if not dk else (float(dk) if tm == G["home"] else -float(dk))
             p_ = G["premium_lean"] if G["premium_lean"] and G["premium_lean"]["team"] == tm else None
+            # The bet list: premium gap 6+ only (the one signal that held up on held-out seasons), with a line,
+            # and not a 15+ point favorite (untested). Full unit for underdogs and spreads within 5 (57%+ in
+            # 2013-2020), half unit for 5-15 point favorites (60.2% but only 118 games).
+            tier = ""
+            if p_ and tl is not None and tl > -15:
+                tier = "1 unit" if tl >= -5 else "1/2 unit"
+                opp = G["away"] if tm == G["home"] else G["home"]
+                bet_list.append({"team": tm, "team_line": signed(tl), "size": tier, "premium_gap": p_["premium_gap"],
+                                 "also_cold": "cold" in kinds, "tip_et": G["tip_et"], "opponent": opp,
+                                 "game": f'{G["away"]} {"vs" if G["neutral"] else "at"} {G["home"]}'})
             new.append({"date": str(run_date), "game_id": G["game_id"], "team": tm,
                         "signal": "Both" if len(kinds) >= 2 else ("Premium gap" if "premium" in kinds else "Cold"),
-                        "premium_gap": p_["premium_gap"] if p_ else "", "untested": bool(tl is not None and tl <= -15)})
+                        "premium_gap": p_["premium_gap"] if p_ else "", "untested": bool(tl is not None and tl <= -15),
+                        "tier": tier})
+    bet_list.sort(key=lambda b: (b["size"] != "1 unit", -float(b["premium_gap"])))
     hist = pd.concat([hist[hist.date != str(run_date)], pd.DataFrame(new, columns=cols)], ignore_index=True)
     hist = hist.sort_values(["date", "game_id"], kind="stable")
     LP.parent.mkdir(exist_ok=True)
@@ -304,15 +318,19 @@ def main(run_date: date):
         vs = ((hs - as_) if is_home else (as_ - hs)) + tline
         return {"final": final, "team_line": signed(tline), "vs_line": vs, "home": home, "away": away}
 
-    lean_results, tally = [], {"Premium gap": [0, 0, 0], "Cold": [0, 0, 0], "Untested": [0, 0, 0]}
+    lean_results = []
+    tally = {"List": [0, 0, 0], "Premium gap": [0, 0, 0], "Cold": [0, 0, 0], "Untested": [0, 0, 0]}
     for _, row in hist[hist.date < str(run_date)].iterrows():
         r = grade(row)
         untested = str(row.untested) == "True"
         if r is not None and r["vs_line"] is not None:
             k = "Untested" if untested else ("Cold" if row.signal == "Cold" else "Premium gap")
-            tally[k][0 if r["vs_line"] > 0 else (1 if r["vs_line"] < 0 else 2)] += 1
+            j = 0 if r["vs_line"] > 0 else (1 if r["vs_line"] < 0 else 2)
+            tally[k][j] += 1
+            if row.tier:
+                tally["List"][j] += 1
         if row.date == str(recap_date):
-            e = {"signal": row.signal, "untested": untested, "team": row.team,
+            e = {"signal": row.signal, "untested": untested, "team": row.team, "tier": row.tier,
                  "premium_gap": None if pd.isna(row.premium_gap) or row.premium_gap == "" else num(float(row.premium_gap))}
             if r is None:
                 e["result"] = "result not available yet"
@@ -325,6 +343,8 @@ def main(run_date: date):
             lean_results.append(e)
     lean_record = {k: {"won": v[0], "lost": v[1], "push": v[2]} for k, v in tally.items()}
     lean_record["since"] = f"{date.fromisoformat(str(hist.date.min())):%b %-d}" if len(hist) else None
+    listed = hist[hist.tier != ""]
+    lean_record["list_since"] = f"{date.fromisoformat(str(listed.date.min())):%b %-d}" if len(listed) else None
 
     latest_final = fin.date.max()
     meta = {
@@ -341,7 +361,8 @@ def main(run_date: date):
         "odds_api": odds_summary,
         "sheet_link": "https://docs.google.com/spreadsheets/d/12TI6YpZ0QIwGPht2ZiZjvkrVfVUv1OyzHHXMWcmv9xw/edit",
     }
-    facts = {"meta": meta, "recap": recap, "tonight": tonight, "lean_results": lean_results, "lean_record": lean_record}
+    facts = {"meta": meta, "recap": recap, "tonight": tonight, "lean_results": lean_results, "lean_record": lean_record,
+             "bet_list": bet_list}
     facts["meta"]["upsets"] = sum(1 for G in recap if G.get("upset"))
     facts["meta"]["recap_games_with_line"] = sum(1 for G in recap if G.get("line_home"))
     covers = [G for G in recap if G.get("covered_by") is not None]

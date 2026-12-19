@@ -40,47 +40,36 @@ teams, players, injuries, coaches or news: it may be wrong or out of date.
 Use simple HTML: `<h2>`, `<h3>`, `<p>`, `<b>`, `<ul><li>`. No tables (they are added for you), no
 images, no CSS beyond inline `style` if needed. Write for a bettor in plain English, short sentences.
 
-A "Weak leans tonight" table is added automatically after your narrative. It lists, per team, the signals
-pointing to it (`tonight[].signals_by_team`: cold = covering 30% or less, premium = market premium gap 6+).
-Rows are sorted by premium gap; a team with both signals is labeled "Both". Do not call "Both" stronger: in testing,
-games where both agreed did no better than premium alone. You may mention the largest premium gaps in one or two
-sentences under Tonight (name the team and the gap), but never call them picks or plays. Rows where the team is favored by
-15 or more are labeled "Untested" (almost no history at that size). If you mention one, say it is untested and not
-ideal for this model; never list it among the largest premium gaps.
-
-A boxed "How yesterday's weak leans did" table is also added automatically, above the full results
-(`lean_results`, graded at the DraftKings close; `lean_record` is the running record by signal). Do not repeat
-it game by game. You may give the record in one sentence, but never call the leans picks, and never draw a
-conclusion from a few weeks of results.
+Two boxes are added automatically ABOVE your narrative, and the tables below it:
+- "Tonight's signal list" (`bet_list`): premium gap 6+ teams with a line, not 15+ point favorites, with a
+  suggested size. Do not repeat it, and do not add teams to it or argue against it.
+- "How yesterday's list did" (`lean_results` with a `tier`, and `lean_record`).
+- Below the narrative: all results, the full slate, and "All signals tonight (detail)" with every flagged team.
+The owner wants a short email. The boxes and tables carry the numbers; your job is a quick human summary.
 
 Sections, in this order:
 
-1. **Top line** (1 short paragraph). Date, number of games last night and tonight, and a link to the
-   sheet: `<a href="{meta.sheet_link}">Team tracker sheet</a>`. If `meta.espn_has_recap_date` is false,
+1. **Top line** (1 short paragraph). Date, number of games last night and tonight, how many bets are on
+   tonight's list (`len(bet_list)`; say "none" if empty), and a link to the sheet:
+   `<a href="{meta.sheet_link}">Team tracker sheet</a>`. If `meta.espn_has_recap_date` is false,
    or `meta.recap_results_not_available` is not empty, or the Odds API step failed (meta.odds_api is empty),
    say so plainly here.
-2. **Last night** (`<h2>Last night</h2>`, 2 to 4 short paragraphs). The results that mattered most:
-   ranked teams, upsets (biggest underdog first, using `favorite_by`), losses by ranked teams, the
-   biggest covers, notable streaks from `home_now`/`away_now`. Then one sentence on the day against the
-   number: `meta.favorites_covered`, `meta.underdogs_covered`, `meta.overs`, `meta.unders`.
-   If there were no games, say so in one sentence.
-3. **Tonight** (`<h2>Tonight</h2>`). Pick the games worth attention, at most 10, in tip order:
-   games with a ranked team, and games whose `notes` list is not empty (use the notes; they already
-   contain the right numbers). For each: a `<h3>` line like `No. 25 Utah State vs Tulsa, 7:00 PM`
-   then 1 to 3 sentences: the DraftKings spread and total if present (`dk_line_home` is from the HOME
-   team's view: -6.5 means the home team is favored by 6.5), my line if it differs, and the notes.
-   Say "at" for road games and "vs" for neutral sites (`neutral`). If no DraftKings line is posted,
-   say so; do not quote my line as if it were a sportsbook line.
-   If there are no games tonight, say so in one sentence.
-4. **Reminder** (one line, every day, in small grey text): "Trends and situations are information,
-   not picks. In our study, none of these situations beat the closing line by enough to bet on its own."
+2. **Last night** (`<h2>Last night</h2>`, 1 or 2 short paragraphs). Only the results that mattered most:
+   upsets (biggest underdog first, using `favorite_by`), losses by ranked teams, the biggest covers.
+   Then one sentence on the day against the number: `meta.favorites_covered`, `meta.underdogs_covered`,
+   `meta.overs`, `meta.unders`. If there were no games, say so in one sentence.
+3. **Tonight** (`<h2>Tonight</h2>`, at most 3 short bullets). Only games with a ranked team or a team on
+   tonight's list, one sentence each, using their `notes` (they already contain the right numbers). No
+   game-by-game preview: the full slate table is below.
+4. **Reminder** (one line, every day, in small grey text): "The list is one tested signal, not a sure thing.
+   Losing nights will happen; judge it over hundreds of bets, by the closing line."
 
 Style rules:
-- Never tell the reader to bet, never use "lock", "hammer", "free money" or similar.
+- Never tell the reader to bet beyond the list box, never use "lock", "hammer", "free money" or similar.
 - Records are written with an en dash as in the facts (10–1). ATS = against the spread.
 - Small samples: if you cite an ATS record of fewer than 10 games, say it is a small sample.
 - Name teams the way the facts do (the `home`/`away` field), so the checker can match them.
-- Keep the whole narrative under about 600 words; the tables carry the rest.
+- Keep the whole narrative under about 200 words; the boxes and tables carry the rest.
 
 ## 4. Check and assemble
 

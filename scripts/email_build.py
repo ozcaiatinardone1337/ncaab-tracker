@@ -80,42 +80,80 @@ def esc(x):
 BIG_FAV = 15   # leans on favorites this big are shown last and labeled Untested
 
 
+def box(color, border, inner):
+    return (f'<div style="background:{color};border:1px solid {border};padding:8px 12px;margin:8px 0">'
+            + "\n".join(inner) + "</div>")
+
+
+def wl(v):
+    return f'{v["won"]}{D}{v["lost"]}' + (f'{D}{v["push"]}' if v["push"] else "")
+
+
+def top(facts):
+    """The two boxes at the very top: tonight's signal list, then how yesterday's list did."""
+    out = []
+    B = facts.get("bet_list") or []
+    inner = [f'<h2 style="margin:4px 0">Tonight\'s signal list ({esc(facts["meta"]["today_text"])})</h2>']
+    if B:
+        inner.append('<table class="r"><tr><th>Bet</th><th>Size</th><th>Tip (ET)</th><th>Game</th><th>Premium gap</th></tr>')
+        for b in B:
+            gap = esc(b["premium_gap"]) + (" (also cold)" if b["also_cold"] else "")
+            inner.append(f'<tr><td><b>{esc(b["team"])} {esc(b["team_line"])}</b></td><td>{esc(b["size"])}</td>'
+                         f'<td>{esc(b["tip_et"])}</td><td>{esc(b["game"])}</td><td>{gap}</td></tr>')
+        inner.append("</table>")
+        if len(B) > 3:
+            inner.append('<p style="font-size:12px;margin:6px 0"><b>More than 3 tonight.</b> They are ordered best first; '
+                         "taking the top 3 keeps one bad night from sinking you, since every row is the same signal.</p>")
+    else:
+        inner.append("<p>No bets on the list tonight. Passing is part of the plan.</p>")
+    inner.append('<p style="font-size:12px;color:#555;margin:6px 0">The list is the market premium gap of 6+ only: '
+                 "57.6% in 2013-2020 and 54.8% in held-out 2022-2023 (break-even at -110 is 52.4%). "
+                 "<b>1 unit</b>: underdog or within 5 points (about 57% in 2013-2020). <b>1/2 unit</b>: favored by 5 to 15 "
+                 "(60.2%, but only 118 games). Left off: cold-only teams (about 51%, below break-even) and 15+ point "
+                 "favorites (untested). Lines are DraftKings at about 7am and move during the day. Your call, not advice.</p>")
+    out.append(box("#eef6ee", "#8cbf8c", inner))
+
+    LR = facts.get("lean_results") or []
+    rec = facts.get("lean_record") or {}
+    if LR or rec.get("list_since"):
+        inner = [f'<h3 style="margin:4px 0">How yesterday\'s list did ({esc(facts["meta"]["recap_date_text"])})</h3>']
+        L = [e for e in LR if e.get("tier")]
+        if L:
+            inner.append('<table class="r"><tr><th>Bet</th><th>Size</th><th>Final</th><th>Closing line</th><th>Result</th></tr>')
+            for e in L:
+                res = esc(e["result"])
+                if e.get("covered") is True:
+                    res = f'<b style="color:#1b7a1b">{res}</b>'
+                elif e.get("covered") is False:
+                    res = f'<b style="color:#b3261e">{res}</b>'
+                inner.append(f'<tr><td><b>{esc(e["team"])}</b></td><td>{esc(e["tier"])}</td><td>{esc(e.get("final", ""))}</td>'
+                             f'<td>{esc(e.get("close_line_team") or "")}</td><td>{res}</td></tr>')
+            inner.append("</table>")
+        else:
+            inner.append("<p>No bets were on the list yesterday.</p>")
+        off = [e for e in LR if not e.get("tier") and e.get("covered") is not None]
+        if off:
+            c = sum(1 for e in off if e["covered"])
+            inner.append(f'<p style="font-size:12px;color:#555;margin:4px 0">Off-list signals yesterday (cold-only, untested): '
+                         f'{c}{D}{len(off) - c} against the close.</p>')
+        parts = []
+        if rec.get("List") and rec.get("list_since") and sum(rec["List"].values()):
+            parts.append(f'<b>List since {esc(rec["list_since"])}: {wl(rec["List"])}</b>')
+        for k in ("Cold", "Untested"):
+            v = rec.get(k)
+            if v and (v["won"] or v["lost"] or v["push"]):
+                parts.append(f"{k} (off list) {wl(v)}")
+        if parts:
+            inner.append('<p style="font-size:12px;color:#555;margin:4px 0">' + "; ".join(parts) +
+                         ". Graded at the DraftKings close, not the morning line. Judge it over hundreds of bets, "
+                         "not a few weeks.</p>")
+        out.append(box("#fff8e1", "#e0c46c", inner))
+    return "\n".join(out)
+
+
 def tables(facts):
     td, th = "", ""     # styled by the <style> block in main()
     out = []
-    LR = facts.get("lean_results") or []
-    if LR:
-        # Kept apart from the full results so it is obvious which games came from the lean table.
-        out.append('<div style="background:#fff8e1;border:1px solid #e0c46c;padding:8px 12px;margin:8px 0">')
-        out.append(f'<h3 style="font-family:Arial,sans-serif;margin:4px 0">How yesterday\'s weak leans did '
-                   f'({esc(facts["meta"]["recap_date_text"])})</h3>')
-        out.append('<table class="r">')
-        out.append("<tr><th>Signal</th><th>Team the signal favored</th><th>Game</th><th>Final</th>"
-                   "<th>Closing line (team)</th><th>Result</th></tr>")
-        for e in LR:
-            lab = esc(e["signal"]) + (f' {esc(e["premium_gap"])}' if e.get("premium_gap") else "")
-            if e["untested"]:
-                lab += "<br><b>Untested</b> (favored by 15+)"
-            res = esc(e["result"])
-            if e.get("covered") is True:
-                res = f'<b style="color:#1b7a1b">{res}</b>'
-            elif e.get("covered") is False:
-                res = f'<b style="color:#b3261e">{res}</b>'
-            out.append(f'<tr><td>{lab}</td><td><b>{esc(e["team"])}</b></td><td>{esc(e.get("game", ""))}</td>'
-                       f'<td>{esc(e.get("final", ""))}</td><td>{esc(e.get("close_line_team") or "")}</td><td>{res}</td></tr>')
-        out.append("</table>")
-        rec = facts.get("lean_record") or {}
-        parts = []
-        for k in ("Premium gap", "Cold", "Untested"):
-            v = rec.get(k)
-            if v and (v["won"] or v["lost"] or v["push"]):
-                parts.append(f'{k} {v["won"]}{D}{v["lost"]}' + (f'{D}{v["push"]}' if v["push"] else ""))
-        if parts:
-            out.append('<p style="font-size:12px;color:#555;margin:6px 0">Leans against the closing line since '
-                       f'{esc(rec.get("since", ""))}: ' + esc(", ".join(parts)) +
-                       ". Premium gap includes Both; Untested = favored by 15+. Graded at the DraftKings close, "
-                       "not the morning line. A few weeks of results is far too few to judge a signal.</p>")
-        out.append("</div>")
     R = facts["recap"]
     if R:
         out.append(f'<h3 style="font-family:Arial,sans-serif">All results, {esc(facts["meta"]["recap_date_text"])}</h3>')
@@ -134,6 +172,18 @@ def tables(facts):
         out.append('<p style="font-size:12px;color:#666">No result available yet for: '
                    + esc(", ".join(facts["meta"]["recap_results_not_available"])) + ".</p>")
     S = facts["tonight"]
+    if S:
+        out.append(f'<h3 style="font-family:Arial,sans-serif">Full slate, {esc(facts["meta"]["today_text"])}</h3>')
+        out.append('<table class="r">')
+        out.append(f"<tr><th>Tip (ET)</th><th>Game</th><th>DraftKings (home)</th>"
+                   f"<th>Total</th><th>My line (home)</th></tr>")
+        for G in S:
+            a = f'No. {G["away_ap"]} ' if G["away_ap"] else ""
+            h = f'No. {G["home_ap"]} ' if G["home_ap"] else ""
+            game = f'{a}{esc(G["away"])} {"vs" if G["neutral"] else "at"} {h}{esc(G["home"])}'
+            out.append(f'<tr><td>{esc(G["tip_et"])}</td><td>{game}</td><td>{esc(G["dk_line_home"] or "")}</td>'
+                       f'<td>{esc(G["dk_total"] or "")}</td><td>{esc(G["my_line_home"] or "")}</td></tr>')
+        out.append("</table>")
     rows = []   # (n signals, G, team, [reasons])
     for G in S:
         cold = {e["team"]: e for e in G.get("cold_ats_lean", [])}
@@ -160,10 +210,9 @@ def tables(facts):
             p = G.get("premium_lean")
             return float(p["premium_gap"]) if p and p["team"] == tm else 0.0
         rows.sort(key=lambda r: (r[5], -gap(r[1], r[2]), r[1]["tip_et"]))   # untested rows last
-        out.append('<h3 style="font-family:Arial,sans-serif">Weak leans tonight</h3>')
-        out.append('<p style="font-size:13px">Sorted by the market premium gap, the stronger signal. '
-                   "<b>Both</b> = the cold and premium signals point to the same team. "
-                   "<b>Untested</b> rows (team favored by 15+) are at the bottom: not ideal for this model.</p>")
+        out.append('<h3 style="font-family:Arial,sans-serif">All signals tonight (detail)</h3>')
+        out.append('<p style="font-size:13px">Everything the signals flagged, including what did not make the list: '
+                   "cold-only teams and <b>Untested</b> 15+ point favorites (bottom).</p>")
         out.append('<table class="r">')
         out.append("<tr><th>Signal</th><th>Tip (ET)</th><th>Game</th><th>Team the signal favors</th>"
                    "<th>Why</th><th>DraftKings (team)</th></tr>")
@@ -187,18 +236,6 @@ def tables(facts):
             out.append('<p style="font-size:12px;color:#666"><b>Untested:</b> the team is favored by 15 or more. In 2013-2020 '
                        "a premium gap of 6+ landed on a 15+ point favorite only 18 times (25+: 4 times, 0-4); nearly all of "
                        "its record is underdogs and close games. These rows are not ideal for this model.</p>")
-    if S:
-        out.append(f'<h3 style="font-family:Arial,sans-serif">Full slate, {esc(facts["meta"]["today_text"])}</h3>')
-        out.append('<table class="r">')
-        out.append(f"<tr><th>Tip (ET)</th><th>Game</th><th>DraftKings (home)</th>"
-                   f"<th>Total</th><th>My line (home)</th></tr>")
-        for G in S:
-            a = f'No. {G["away_ap"]} ' if G["away_ap"] else ""
-            h = f'No. {G["home_ap"]} ' if G["home_ap"] else ""
-            game = f'{a}{esc(G["away"])} {"vs" if G["neutral"] else "at"} {h}{esc(G["home"])}'
-            out.append(f'<tr><td>{esc(G["tip_et"])}</td><td>{game}</td><td>{esc(G["dk_line_home"] or "")}</td>'
-                       f'<td>{esc(G["dk_total"] or "")}</td><td>{esc(G["my_line_home"] or "")}</td></tr>')
-        out.append("</table>")
     return "\n".join(out)
 
 
@@ -221,7 +258,7 @@ def main():
                "table.r td{padding:3px 8px;border-bottom:1px solid #eee;font-size:13px;vertical-align:top}"
                "table.r th{padding:4px 8px;border-bottom:2px solid #333;font-size:12px;text-align:left}</style>")
         page = (css + f'<div style="max-width:760px;font-family:Arial,sans-serif;font-size:14px;line-height:1.45">'
-                f"{nar}\n{tables(facts)}\n{foot}</div>")
+                f"{top(facts)}\n{nar}\n{tables(facts)}\n{foot}</div>")
         (PRIV / "email.html").write_text(page)
         print("wrote", PRIV / "email.html", len(page), "bytes")
 
