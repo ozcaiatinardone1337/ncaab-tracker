@@ -27,3 +27,11 @@ date,game_id,team,signal,premium_gap,untested,tier
 2026-12-19,401924995,Nicholls,Cold,,False,
 2026-12-19,401925843,Hampton,Cold,,False,
 2026-12-19,401925861,Temple,Premium gap,6.5,False,1 unit
+2026-12-20,401906789,Georgia,Premium gap,6.5,True,
+2026-12-20,401911259,Saint Louis,Premium gap,6.7,True,
+2026-12-20,401913533,Missouri,Premium gap,7.1,False,1 unit
+2026-12-20,401917582,Arizona State,Premium gap,6.2,False,1/2 unit
+2026-12-20,401919766,Nebraska,Premium gap,7.3,True,
+2026-12-20,401920360,Harvard,Cold,,False,
+2026-12-20,401920910,Bryant,Premium gap,7.3,False,1 unit
+2026-12-20,401925835,North Texas,Cold,,False,
