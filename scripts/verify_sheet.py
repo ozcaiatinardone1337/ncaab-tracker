@@ -111,7 +111,8 @@ def streak(seq):
 
 
 def fmt1(x):
-    return f"{x:.1f}"
+    s = f"{x:.1f}"
+    return "0.0" if s == "-0.0" else s  # -0.04 rounds to "-0.0"; the sheet writes 0.0
 
 
 checked = defaultdict(int)
