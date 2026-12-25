@@ -503,17 +503,17 @@
 "Streak": "W2",
 "Rating": 6.6
 },
+"2483": {
+"AP": null,
+"Record": "8-5",
+"Streak": "W4",
+"Rating": 6.6
+},
 "38": {
 "AP": null,
 "Record": "7-6",
 "Streak": "W1",
 "Rating": 6.6
-},
-"2483": {
-"AP": null,
-"Record": "8-5",
-"Streak": "W4",
-"Rating": 6.5
 },
 "2244": {
 "AP": null,
@@ -527,16 +527,16 @@
 "Streak": "L2",
 "Rating": 6.5
 },
-"25": {
-"AP": null,
-"Record": "11-3",
-"Streak": "W4",
-"Rating": 6.4
-},
 "275": {
 "AP": null,
 "Record": "8-5",
 "Streak": "W2",
+"Rating": 6.3
+},
+"25": {
+"AP": null,
+"Record": "11-3",
+"Streak": "W4",
 "Rating": 6.3
 },
 "142": {
@@ -947,17 +947,17 @@
 "Streak": "W4",
 "Rating": 0.7
 },
+"2502": {
+"AP": null,
+"Record": "9-5",
+"Streak": "L1",
+"Rating": 0.5
+},
 "218": {
 "AP": null,
 "Record": "8-6",
 "Streak": "W5",
 "Rating": 0.5
-},
-"2502": {
-"AP": null,
-"Record": "9-5",
-"Streak": "L1",
-"Rating": 0.4
 },
 "79": {
 "AP": null,
@@ -1847,16 +1847,16 @@
 "Streak": "L2",
 "Rating": -8.0
 },
-"2582": {
-"AP": null,
-"Record": "2-11",
-"Streak": "L4",
-"Rating": -8.0
-},
 "2169": {
 "AP": null,
 "Record": "6-8",
 "Streak": "W1",
+"Rating": -8.1
+},
+"2582": {
+"AP": null,
+"Record": "2-11",
+"Streak": "L4",
 "Rating": -8.1
 },
 "2514": {
