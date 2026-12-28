@@ -62,3 +62,5 @@ date,game_id,team,signal,premium_gap,untested,tier
 2026-12-22,401929376,Southern Miss,Premium gap,6.8,False,1 unit
 2026-12-22,401929619,Saint Peter's,Cold,,False,
 2026-12-22,401929623,UTSA,Cold,,False,
+2026-12-28,401906814,Oklahoma,Premium gap,8.0,True,
+2026-12-28,401921138,Texas Tech,Premium gap,12.9,True,
