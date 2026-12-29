@@ -50,7 +50,7 @@ The owner wants a short email. The boxes and tables carry the numbers; your job 
 Sections, in this order:
 
 1. **Top line** (1 short paragraph). Date, number of games last night and tonight, how many bets are on
-   tonight's list (`len(bet_list)`; say "none" if empty), and a link to the sheet:
+   tonight's list (the `bet_list` rows with `can_bet` true; say "none" if there are none), and a link to the sheet:
    `<a href="{meta.sheet_link}">Team tracker sheet</a>`. If `meta.espn_has_recap_date` is false,
    or `meta.recap_results_not_available` is not empty, or the Odds API step failed (meta.odds_api is empty),
    say so plainly here.

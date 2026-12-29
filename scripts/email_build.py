@@ -94,14 +94,24 @@ def top(facts):
     out = []
     B = facts.get("bet_list") or []
     inner = [f'<h2 style="margin:4px 0">Tonight\'s signal list ({esc(facts["meta"]["today_text"])})</h2>']
+    ok = [b for b in B if b.get("can_bet", True)]
     if B:
         inner.append('<table class="r"><tr><th>Bet</th><th>Size</th><th>Tip (ET)</th><th>Game</th><th>Premium gap</th></tr>')
         for b in B:
             gap = esc(b["premium_gap"]) + (" (also cold)" if b["also_cold"] else "")
-            inner.append(f'<tr><td><b>{esc(b["team"])} {esc(b["team_line"])}</b></td><td>{esc(b["size"])}</td>'
-                         f'<td>{esc(b["tip_et"])}</td><td>{esc(b["game"])}</td><td>{gap}</td></tr>')
+            if b.get("can_bet", True):
+                inner.append(f'<tr><td><b>{esc(b["team"])} {esc(b["team_line"])}</b></td><td><b>{esc(b["size"])}</b></td>'
+                             f'<td>{esc(b["tip_et"])}</td><td>{esc(b["game"])}</td><td>{gap}</td></tr>')
+            else:
+                inner.append(f'<tr style="color:#999"><td>{esc(b["team"])} {esc(b["team_line"])}</td>'
+                             f'<td>Can\'t bet (MA)</td><td>{esc(b["tip_et"])}</td><td>{esc(b["game"])}</td><td>{gap}</td></tr>')
         inner.append("</table>")
-        if len(B) > 3:
+        if len(ok) < len(B):
+            inner.append('<p style="font-size:12px;color:#555;margin:6px 0">Grey rows involve a Massachusetts school, '
+                         "which you can't bet; they are shown so the list's record stays complete.</p>")
+        if not ok:
+            inner.append("<p>Nothing on the list you can bet tonight. Passing is part of the plan.</p>")
+        if len(ok) > 3:
             inner.append('<p style="font-size:12px;margin:6px 0"><b>More than 3 tonight.</b> They are ordered best first; '
                          "taking the top 3 keeps one bad night from sinking you, since every row is the same signal.</p>")
     else:

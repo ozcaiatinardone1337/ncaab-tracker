@@ -26,6 +26,13 @@ ET = ZoneInfo("America/New_York")
 D = "–"
 
 
+
+# The owner lives in Massachusetts, where betting on games of in-state colleges is not allowed, so list
+# rows with one of these teams (either side) are shown as "can't bet" and do not take a top-3 spot.
+# The signal is still logged and graded in state/leans.csv as usual.
+MA_SCHOOLS = {"Boston College", "Boston University", "Harvard", "Holy Cross", "Massachusetts", "Merrimack",
+              "Northeastern", "Stonehill", "UMass Lowell"}
+
 def wl(w, l):
     return f"{int(w)}{D}{int(l)}"
 
@@ -280,14 +287,16 @@ def main(run_date: date):
             if p_ and tl is not None and tl > -15:
                 tier = "1 unit" if tl >= -5 else "1/2 unit"
                 opp = G["away"] if tm == G["home"] else G["home"]
+                ma = [x for x in (tm, opp) if x in MA_SCHOOLS]
                 bet_list.append({"team": tm, "team_line": signed(tl), "size": tier, "premium_gap": p_["premium_gap"],
                                  "also_cold": "cold" in kinds, "tip_et": G["tip_et"], "opponent": opp,
-                                 "game": f'{G["away"]} {"vs" if G["neutral"] else "at"} {G["home"]}'})
+                                 "game": f'{G["away"]} {"vs" if G["neutral"] else "at"} {G["home"]}',
+                                 "can_bet": not ma, "cant_bet_reason": f"{ma[0]} is a Massachusetts school" if ma else ""})
             new.append({"date": str(run_date), "game_id": G["game_id"], "team": tm,
                         "signal": "Both" if len(kinds) >= 2 else ("Premium gap" if "premium" in kinds else "Cold"),
                         "premium_gap": p_["premium_gap"] if p_ else "", "untested": bool(tl is not None and tl <= -15),
                         "tier": tier})
-    bet_list.sort(key=lambda b: (b["size"] != "1 unit", -float(b["premium_gap"])))
+    bet_list.sort(key=lambda b: (not b["can_bet"], b["size"] != "1 unit", -float(b["premium_gap"])))
     hist = pd.concat([hist[hist.date != str(run_date)], pd.DataFrame(new, columns=cols)], ignore_index=True)
     hist = hist.sort_values(["date", "game_id"], kind="stable")
     LP.parent.mkdir(exist_ok=True)
