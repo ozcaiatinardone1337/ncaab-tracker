@@ -64,3 +64,25 @@ date,game_id,team,signal,premium_gap,untested,tier
 2026-12-22,401929623,UTSA,Cold,,False,
 2026-12-28,401906814,Oklahoma,Premium gap,8.0,True,
 2026-12-28,401921138,Texas Tech,Premium gap,12.9,True,
+2026-12-29,401906778,Florida,Premium gap,6.8,False,
+2026-12-29,401906778,Long Island University,Cold,,False,
+2026-12-29,401906790,Georgia,Premium gap,10.3,True,
+2026-12-29,401909758,Baylor,Premium gap,8.0,True,
+2026-12-29,401909782,Iowa State,Premium gap,7.2,True,
+2026-12-29,401909795,LSU New Orleans,Cold,,False,
+2026-12-29,401911066,Ball State,Cold,,False,
+2026-12-29,401911344,Utah,Both,7.8,False,1/2 unit
+2026-12-29,401916302,Maryland,Premium gap,7.8,True,
+2026-12-29,401916312,UTSA,Cold,,False,
+2026-12-29,401918095,Clemson,Cold,,False,
+2026-12-29,401919743,Northwestern,Premium gap,7.2,True,
+2026-12-29,401920361,Harvard,Both,7.1,False,1 unit
+2026-12-29,401920815,Texas A&M,Premium gap,7.4,True,
+2026-12-29,401921070,Yale,Cold,,False,
+2026-12-29,401921752,Cincinnati,Premium gap,7.1,True,
+2026-12-29,401922523,UIC,Premium gap,7.1,False,1 unit
+2026-12-29,401922525,Bradley,Cold,,False,
+2026-12-29,401923321,UAlbany,Cold,,False,
+2026-12-29,401925082,Stephen F. Austin,Premium gap,6.6,False,1/2 unit
+2026-12-29,401926140,UCLA,Premium gap,6.0,False,1/2 unit
+2026-12-29,401928839,Villanova,Premium gap,10.4,True,
