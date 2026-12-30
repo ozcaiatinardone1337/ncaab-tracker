@@ -1,38 +1,36 @@
 Team,Group,Conference,AP,Record,ATS,Cover %,Avg vs line,ATS streak,Results rank,Market rank,Market premium (pts),Next game,Next date
-Florida,"Good, overpriced",Southeastern,8,11–2,5–8,38,-4.6,W1,23,3,8.1,vs Long Island University,Tue · Dec 29
-Duke,"Good, overpriced",Atlantic Coast,6,11–2,5–8,38,-2.3,W1,14,2,7.1,@ Georgia Tech,Wed · Dec 30
-UConn,"Good, overpriced",Big East,21,9–4,7–6,54,-2.0,W1,26,6,6.1,@ Butler,Thu · Dec 31
-Texas Tech,"Good, overpriced",Big 12,16,10–3,6–7,46,-1.8,W1,32,12,5.4,@ Cincinnati,Sat · Jan 02
-Iowa State,"Good, overpriced",Big 12,,10–3,6–7,46,-2.9,L2,27,11,4.8,vs New Hampshire,Tue · Dec 29
-Alabama,"Good, overpriced",Southeastern,,8–5,4–9,31,-4.3,L1,37,20,4.7,vs Samford,Tue · Dec 29
-Texas A&M,"Good, fairly priced (likely luck)",Southeastern,23,12–1,6–7,46,0.3,L3,28,18,3.5,vs Prairie View A&M,Tue · Dec 29
-Arkansas,"Good, fairly priced (likely luck)",Southeastern,,9–4,6–7,46,-1.8,W1,43,33,3.2,vs UT Rio Grande Valley,Tue · Dec 29
-Houston,"Good, fairly priced (likely luck)",Big 12,3,12–1,5–8,38,0.0,L4,2,4,2.7,vs Texas A&M-Corpus Christi,Tue · Dec 29
-Ohio State,"Good, fairly priced (likely luck)",Big Ten,,8–6,3–11,21,-2.8,L2,49,40,2.7,vs Oregon,Wed · Dec 30
-Iowa,"Good, fairly priced (likely luck)",Big Ten,,9–4,6–7,46,-0.4,W1,47,38,2.6,vs South Dakota,Tue · Dec 29
-Cincinnati,"Good, fairly priced (likely luck)",Big 12,,12–1,6–7,46,-1.1,L1,31,27,2.2,vs Bethune-Cookman,Tue · Dec 29
-Virginia,"Good, fairly priced (likely luck)",Atlantic Coast,7,12–1,5–8,38,0.3,W2,9,7,1.9,@ Clemson,Tue · Dec 29
-Kentucky,"Good, fairly priced (likely luck)",Southeastern,25,11–3,5–9,36,-3.4,L2,46,45,1.7,@ Oklahoma,Sat · Jan 02
-Indiana,"Good, fairly priced (likely luck)",Big Ten,13,14–0,6–8,43,2.7,L1,6,23,-2.9,vs USC,Sat · Jan 02
-Louisville,Underperforming (priced on reputation),Atlantic Coast,,9–4,5–8,38,-6.6,L5,54,14,7.7,@ Virginia Tech,Wed · Dec 30
-Maryland,Underperforming (priced on reputation),Big Ten,,6–7,4–9,31,-3.9,L1,106,52,6.5,vs Radford,Tue · Dec 29
-Utah,Underperforming (priced on reputation),Big 12,,7–6,3–10,23,-7.6,L5,238,117,6.4,vs Air Force,Tue · Dec 29
-Missouri,Underperforming (priced on reputation),Southeastern,,8–6,5–9,36,-3.9,L1,91,37,6.0,@ Arkansas,Sat · Jan 02
-Michigan,Underperforming (priced on reputation),Big Ten,,8–5,4–9,31,-4.0,L3,60,26,5.7,vs Toledo,Wed · Dec 30
-Oklahoma,Underperforming (priced on reputation),Southeastern,,9–5,4–10,29,-6.7,L2,105,59,5.5,vs Kentucky,Sat · Jan 02
-Xavier,Underperforming (priced on reputation),Big East,,10–4,6–8,43,-2.1,W1,65,31,4.9,@ Georgetown,Wed · Dec 30
-Wisconsin,Underperforming (priced on reputation),Big Ten,,8–5,5–8,38,-4.3,W2,90,47,4.8,vs Colorado State,Wed · Dec 30
-Clemson,Underperforming (priced on reputation),Atlantic Coast,,7–7,2–12,14,-5.4,L2,127,71,4.8,vs Virginia,Tue · Dec 29
-Providence,Underperforming (priced on reputation),Big East,,8–6,4–10,29,-4.9,L2,68,36,4.3,vs St. John's,Wed · Dec 30
-Georgia,Underperforming (priced on reputation),Southeastern,,10–3,5–8,38,-3.3,L2,79,42,4.2,vs North Florida,Tue · Dec 29
-Villanova,Underperforming (priced on reputation),Big East,,9–4,5–8,38,-3.3,W1,72,44,3.7,vs Fairleigh Dickinson,Tue · Dec 29
-Northwestern,Underperforming (priced on reputation),Big Ten,,6–7,5–8,38,-4.8,L2,197,123,3.7,vs Chicago State,Tue · Dec 29
-Georgetown,Underperforming (priced on reputation),Big East,,9–5,4–10,29,-2.9,L4,104,70,3.3,vs Xavier,Wed · Dec 30
-Purdue,Underperforming (priced on reputation),Big Ten,,8–6,6–8,43,0.4,W4,73,53,2.9,vs USC,Wed · Dec 30
-Georgia Tech,Underperforming (priced on reputation),Atlantic Coast,,8–6,6–8,43,-2.9,W3,186,125,2.8,vs Duke,Wed · Dec 30
+Florida,"Good, overpriced",Southeastern,8,12–2,5–9,36,-5.1,L1,23,3,8.2,@ Texas,Sat · Jan 02
+Duke,"Good, overpriced",Atlantic Coast,6,11–2,5–8,38,-2.3,W1,13,2,6.9,@ Georgia Tech,Wed · Dec 30
+UConn,"Good, overpriced",Big East,21,9–4,7–6,54,-2.0,W1,29,7,6.2,@ Butler,Thu · Dec 31
+Texas Tech,"Good, overpriced",Big 12,16,10–3,6–7,46,-1.8,W1,32,13,5.4,@ Cincinnati,Sat · Jan 02
+Alabama,"Good, overpriced",Southeastern,,9–5,4–10,29,-4.5,L2,37,20,4.7,@ Mississippi State,Sat · Jan 02
+Tennessee,"Good, fairly priced (likely luck)",Southeastern,24,11–3,8–6,57,-2.2,L1,45,30,3.8,vs Vanderbilt,Sat · Jan 02
+Arkansas,"Good, fairly priced (likely luck)",Southeastern,,10–4,6–8,43,-2.2,L1,43,31,3.3,vs Missouri,Sat · Jan 02
+Ohio State,"Good, fairly priced (likely luck)",Big Ten,,8–6,3–11,21,-2.8,L2,48,40,2.9,vs Oregon,Wed · Dec 30
+Houston,"Good, fairly priced (likely luck)",Big 12,3,13–1,6–8,43,0.3,W1,2,4,2.5,vs TCU,Sat · Jan 02
+Virginia,"Good, fairly priced (likely luck)",Atlantic Coast,7,13–1,5–9,36,0.1,L1,9,6,2.3,vs SMU,Sat · Jan 02
+Kentucky,"Good, fairly priced (likely luck)",Southeastern,25,11–3,5–9,36,-3.4,L2,46,45,1.9,@ Oklahoma,Sat · Jan 02
+NC State,"Good, fairly priced (likely luck)",Atlantic Coast,,10–5,7–8,47,0.6,L1,38,56,0.1,vs Clemson,Sat · Jan 02
+Indiana,"Good, fairly priced (likely luck)",Big Ten,13,14–0,6–8,43,2.7,L1,6,24,-2.8,vs USC,Sat · Jan 02
+Louisville,Underperforming (priced on reputation),Atlantic Coast,,9–4,5–8,38,-6.6,L5,57,15,7.8,@ Virginia Tech,Wed · Dec 30
+Utah,Underperforming (priced on reputation),Big 12,,7–7,3–11,21,-8.1,L6,244,118,6.8,@ UCF,Sat · Jan 02
+Maryland,Underperforming (priced on reputation),Big Ten,,7–7,4–10,29,-3.9,L2,105,51,6.2,vs UCLA,Sat · Jan 02
+Missouri,Underperforming (priced on reputation),Southeastern,,8–6,5–9,36,-3.9,L1,91,38,6.1,@ Arkansas,Sat · Jan 02
+Michigan,Underperforming (priced on reputation),Big Ten,,8–5,4–9,31,-4.0,L3,60,27,5.6,vs Toledo,Wed · Dec 30
+Oklahoma,Underperforming (priced on reputation),Southeastern,,9–5,4–10,29,-6.7,L2,108,60,5.5,vs Kentucky,Sat · Jan 02
+Xavier,Underperforming (priced on reputation),Big East,,10–4,6–8,43,-2.1,W1,66,32,4.8,@ Georgetown,Wed · Dec 30
+Wisconsin,Underperforming (priced on reputation),Big Ten,,8–5,5–8,38,-4.3,W2,87,46,4.7,vs Colorado State,Wed · Dec 30
+Providence,Underperforming (priced on reputation),Big East,,8–6,4–10,29,-4.9,L2,72,36,4.6,vs St. John's,Wed · Dec 30
+Clemson,Underperforming (priced on reputation),Atlantic Coast,,7–8,3–12,20,-5.0,W1,127,78,4.5,@ NC State,Sat · Jan 02
+Villanova,Underperforming (priced on reputation),Big East,,10–4,5–9,36,-3.6,L1,71,44,3.5,@ Georgetown,Sun · Jan 03
+Georgetown,Underperforming (priced on reputation),Big East,,9–5,4–10,29,-2.9,L4,107,71,3.3,vs Xavier,Wed · Dec 30
+Georgia,Underperforming (priced on reputation),Southeastern,,11–3,6–8,43,-1.6,W1,67,42,3.2,@ Ole Miss,Sat · Jan 02
+Purdue,Underperforming (priced on reputation),Big Ten,,8–6,6–8,43,0.4,W4,75,53,2.9,vs USC,Wed · Dec 30
+Northwestern,Underperforming (priced on reputation),Big Ten,,7–7,6–8,43,-4.1,W1,181,123,2.9,vs Minnesota,Sun · Jan 03
+Georgia Tech,Underperforming (priced on reputation),Atlantic Coast,,8–6,6–8,43,-2.9,W3,180,125,2.6,vs Duke,Wed · Dec 30
 Washington,"Mediocre, fairly priced",Big Ten,,8–6,6–7,46,-1.3,W1,113,93,1.9,@ Michigan,Sat · Jan 02
-Kansas State,"Mediocre, fairly priced",Big 12,,7–6,6–7,46,-2.4,W1,141,111,1.9,vs Omaha,Tue · Dec 29
-Stanford,"Mediocre, fairly priced",Atlantic Coast,,10–4,6–8,43,-1.6,W1,101,82,1.8,@ Notre Dame,Wed · Dec 30
-Arizona State,"Mediocre, fairly priced",Big 12,,10–3,7–6,54,-2.7,L1,64,58,1.6,vs Southern Illinois,Tue · Dec 29
-Oregon,"Mediocre, fairly priced",Big Ten,,8–5,4–8,33,-0.2,L5,86,72,0.6,@ Ohio State,Wed · Dec 30
-Penn State,"Mediocre, fairly priced",Big Ten,,9–5,6–8,43,-1.4,L1,114,106,0.1,vs Oregon,Sat · Jan 02
+Kansas State,"Mediocre, fairly priced",Big 12,,8–6,6–8,43,-2.4,L1,138,105,1.8,@ Baylor,Sat · Jan 02
+Stanford,"Mediocre, fairly priced",Atlantic Coast,,10–4,6–8,43,-1.6,W1,101,82,1.7,@ Notre Dame,Wed · Dec 30
+Arizona State,"Mediocre, fairly priced",Big 12,,11–3,8–6,57,-2.4,W1,52,57,1.3,vs BYU,Sat · Jan 02
+Oregon,"Mediocre, fairly priced",Big Ten,,8–5,4–8,33,-0.2,L5,85,73,0.6,@ Ohio State,Wed · Dec 30
+Penn State,"Mediocre, fairly priced",Big Ten,,9–5,6–8,43,-1.4,L1,114,106,0.2,vs Oregon,Sat · Jan 02
