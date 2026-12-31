@@ -34,9 +34,11 @@ def load_games() -> pd.DataFrame:
         "status": d.status_type_name,
         "neutral": d.neutral_site.astype(bool),
         # ESPN flags any same-conference matchup, including early-season neutral-site events
-        # (e.g. Players Era). Those don't count in the standings, so drop Nov-Dec games with an event name.
+        # (e.g. Players Era). Those don't count in the standings, so drop Nov-Dec games with an event name
+        # at a neutral site. Event-named games at a team's home court (e.g. "Holiday Hoops Classic") do count.
         "conf_game": (d.conference_competition.fillna(False).astype(bool)
-                      & ~(d.notes_headline.fillna("").str.strip().ne("") & pd.to_datetime(d.game_date).dt.month.isin([11, 12]))),
+                      & ~(d.notes_headline.fillna("").str.strip().ne("") & d.neutral_site.astype(bool)
+                          & pd.to_datetime(d.game_date).dt.month.isin([11, 12]))),
         "season_type": d.season_type,
         "home_id": d.home_id.astype(int), "away_id": d.away_id.astype(int),
         "home": d.home_location, "away": d.away_location,
