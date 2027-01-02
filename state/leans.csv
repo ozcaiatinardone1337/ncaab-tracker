@@ -110,3 +110,29 @@ date,game_id,team,signal,premium_gap,untested,tier
 2026-12-31,401927753,North Texas,Cold,,False,
 2027-01-01,401922526,Drake,Premium gap,6.9,False,1 unit
 2027-01-01,401924865,Saint Peter's,Cold,,False,
+2027-01-02,401902305,Alabama,Cold,,False,
+2027-01-02,401902306,Oklahoma,Cold,,False,
+2027-01-02,401902308,Georgia,Premium gap,7.1,False,1 unit
+2027-01-02,401905218,Hampton,Cold,,False,
+2027-01-02,401911069,Ball State,Cold,,False,
+2027-01-02,401913274,UMBC,Cold,,False,
+2027-01-02,401913432,Southern Utah,Premium gap,6.7,False,1 unit
+2027-01-02,401913433,Idaho State,Premium gap,9.4,False,1 unit
+2027-01-02,401917392,Sacramento State,Premium gap,6.8,False,1 unit
+2027-01-02,401917395,UC Riverside,Cold,,False,
+2027-01-02,401917396,UC San Diego,Both,7.2,False,1 unit
+2027-01-02,401918100,Duke,Premium gap,7.4,True,
+2027-01-02,401918104,Clemson,Cold,,False,
+2027-01-02,401920585,Xavier,Premium gap,7.2,False,1/2 unit
+2027-01-02,401921893,Ohio State,Cold,,False,
+2027-01-02,401921894,Maryland,Cold,,False,
+2027-01-02,401922775,Utah,Both,8.1,False,1 unit
+2027-01-02,401925054,LSU New Orleans,Premium gap,6.4,False,1 unit
+2027-01-02,401925645,Alabama A&M,Cold,,False,
+2027-01-02,401925645,Arkansas-Pine Bluff,Cold,,False,
+2027-01-02,401925668,Alabama State,Premium gap,7.4,False,1 unit
+2027-01-02,401925719,Florida A&M,Both,6.3,False,1 unit
+2027-01-02,401927216,Dayton,Premium gap,7.7,False,1 unit
+2027-01-02,401927222,Saint Louis,Premium gap,6.8,False,1/2 unit
+2027-01-02,401927637,UAB,Cold,,False,
+2027-01-02,401927638,UTSA,Cold,,False,
